@@ -1,0 +1,40 @@
+\input regression-test.tex
+\documentclass{westlakethesis}
+
+\usepackage{hologo}
+
+\westlakeset{
+  id        = 20250000000,
+  school    = sls,
+  title     = 西湖大学学位论文模板 (基于 \hologo{LaTeX3} 开发)/
+              Westlake University Thesis Template Constructed with
+              \hologo{LaTeX3},
+  subject   = 生物学/Biology,
+  author    = 鼠小西/West Mouse,
+  PI        = 果小蝇/Fruit Fly,
+}
+
+\begin{document}
+
+\START
+
+\loggingoutput
+
+\TEST{Basic Usage of WestlakeThesis: Cover}
+  {
+    \maketitle
+  }
+
+\BEGINTEST{Basic Usage of WestlakeThesis: Abstract}
+  \begin{abstract}[cn]
+    中文摘要内容。
+  \end{abstract}
+
+  \begin{abstract}[en]
+    Abstract Context in English.
+  \end{abstract}
+\ENDTEST
+
+\END
+
+\end{document}
