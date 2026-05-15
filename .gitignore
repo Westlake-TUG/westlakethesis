@@ -4,6 +4,7 @@
 /source
 /build
 /*.pdf
+*.zip
 # LaTeX Auxiliary Files
 *.aux
 *.bbl
