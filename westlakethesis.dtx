@@ -101,12 +101,27 @@ The Current Maintainer of this work is **Mingyu Xia**.
 \fi
 %</internal>
 %
+%<*wlu-class|wlu-driver|wlu-kernel|wlu-params|wlu-layout>
+%<+!driver>\GetIdInfo $Id: westlakethesis.dtx v0.0.1 2026-05-20 myhsia<xiamingyu@westlake.edu.cn>$
+%<wlu-class>  {LaTeX Template Bundle for Westlake University (WESTLAKE)}
+%<wlu-class>\ProvidesExplClass {\ExplFileName}
+%<wlu-driver>  {Loading the base class and required packages (WESTLAKE)}
+%<wlu-driver>\ProvidesExplFile {wlu-driver.code.tex}
+%<wlu-kernel>  {Inner functions for the |layout| module (WESTLAKE)}
+%<wlu-kernel>\ProvidesExplFile {wlu-kernel.code.tex}
+%<wlu-params>  {Formats of Westlake University dissertations (WESTLAKE)}
+%<wlu-params>\ProvidesExplFile {wlu-params.code.tex}
+%<wlu-layout>  {Storing the constant variables (WESTLAKE)}
+%<wlu-layout>\ProvidesExplFile {wlu-layout.code.tex}
+%<!driver>  {\ExplFileDate} {\ExplFileVersion} {\ExplFileDescription}
+%</wlu-class|wlu-driver|wlu-kernel|wlu-params|wlu-layout>
 %<*driver>
 \documentclass[11pt, letterpaper, cs-break = true]{l3doc}
 \ExplSyntaxOn
+\tl_greplace_all:Nnn \ExplFileDate {/} {-}
 \msg_redirect_module:nnn { l3doc } { warning } { none }
 \ExplSyntaxOff
-\usepackage[scheme = plain, fontset = lxgw, linespread = 1.2]{ctex}
+\usepackage[scheme = plain, linespread = 1.3, fontset = lxgw]{ctex}
 \usepackage[osf, mono = false]{libertine}
 \usepackage{pdfpages}
 \newcommand \mail[1]{\href{mailto:#1}{\ttfamily #1}}
@@ -127,27 +142,31 @@ The Current Maintainer of this work is **Mingyu Xia**.
 %   Westlake University Dissertation \LaTeX\ Template
 % }
 % \author{Mingyu Xia\thanks{\mail{xiamingyu@westlake.edu.cn}}}
-% \date{Released 2026-05-20\quad \texttt{v0.0.1}}
+% \date{Released \ExplFileDate\quad \texttt{\ExplFileVersion}}
 % \maketitle
 %
 % \begin{function}{\westlakeset}
 %   \begin{syntax}
 %     \tn{westlakeset} \marg{key-value list}
 %   \end{syntax}
+% This command is used to configure the information of the thesis.
+% Its mandatory argument accepts the following key-values:
+% \begin{texnote}
+% It is only allowed to use within the preamble.
+% \end{texnote}
 % \end{function}
 %
 % \begin{function}{\maketitle}
-%   \begin{syntax}
-%     \tn{maketitle}
-%   \end{syntax}
-%   This command is used to generate the cover page. One should add the line
-%   rightly after |\begin{document}|.
-%   \begin{quote}
-%     |\westlakeset{...}|\\
-%     |\begin{document}|\\
-%     |\maketitle|
-%   \end{quote}
+%   This command is used to generate the cover page.
 % \end{function}
+%
+% \DescribeEnv{abstract}^^A
+% This environment is used to inputting the abstract.
+% It accepts one optional argument to determine the language of abstract.
+% \begin{syntax}
+%   |\begin{abstract}[en] ... \end{abstract}|\\
+%   |\begin{abstract}[cn] ... \end{abstract}|\\
+% \end{syntax}
 %
 % \begin{function}{\keywords}
 %   \begin{syntax}
@@ -158,12 +177,9 @@ The Current Maintainer of this work is **Mingyu Xia**.
 % \end{function}
 %
 % \begin{function}{\printbibliography}
-%   \begin{syntax}
-%     \tn{printbibliography}
-%   \end{syntax}
 %   This command is used to output the bibliography. If the users have not
 %   assigned the |bibsource| key in~\tn{westlakeset}, then only a chapter title
-%   \fbox{|参考文献|} will be outputted.
+%   will be outputted.
 % \end{function}
 %
 % \end{documentation}
@@ -183,21 +199,25 @@ The Current Maintainer of this work is **Mingyu Xia**.
 %
 % \begin{function}{\westlakeset}
 %   \begin{syntax}
-%     \tn{westlakeset} \marg{\hbox{键值列表}}
+%     \tn{westlakeset} \marg{键值列表}
 %   \end{syntax}
+% 此命令用于设置论文信息,
+% 其强制参数接受如下键值对:
+% \begin{texnote}
+% 仅限在导言区使用.
+% \end{texnote}
 % \end{function}
 %
 % \begin{function}{\maketitle}
-%   \begin{syntax}
-%     \tn{maketitle}
-%   \end{syntax}
-%   此命令用于生成封面页, 应在 |\begin{document}| 后使用.
-%   \begin{quote}
-%     |\westlakeset{...}|\\
-%     |\begin{document}|\\
-%     |\maketitle|
-%   \end{quote}
+%   此命令用于生成封面页.
 % \end{function}
+%
+% \DescribeEnv{abstract}
+% 此环境用于输入摘要, 其接受一个可选参数用于选择摘要的语言.
+% \begin{syntax}
+%   |\begin{abstract}[en] ... \end{abstract}|\\
+%   |\begin{abstract}[cn] ... \end{abstract}|\\
+% \end{syntax}
 %
 % \begin{function}{\keywords}
 %   \begin{syntax}
@@ -207,15 +227,12 @@ The Current Maintainer of this work is **Mingyu Xia**.
 % \end{function}
 %
 % \begin{function}{\printbibliography}
-%   \begin{syntax}
-%     \tn{printbibliography}
-%   \end{syntax}
 %   此命令用于输出参考文献. 若用户未在 \tn{westlakeset} 中指定 |bibsource| 键,
-%   则只会输出 \fbox{|参考文献|} 章节标题.
+%   则只会输出章节标题.
 % \end{function}
 % \end{documentation}
 %
-% \clearpage
+% \StopEventually{\PrintIndex}
 %
 % \begin{implementation}
 % \section{The source code}
@@ -227,14 +244,6 @@ The Current Maintainer of this work is **Mingyu Xia**.
 % Start the optionlist |wlu-class| for \pkg{l3docstrip}.
 %    \begin{macrocode}
 %<*wlu-class>
-%    \end{macrocode}
-% Define the date, version, and summary variables, and declare the class.
-%    \begin{macrocode}
-\def \wlu@date         {2026-05-20}
-\def \wlu@version      {0.0.1}
-\def \wlu@maintainerid {myhsia}
-\def \wlu@tldr         {LaTeX Template Bundle for Westlake University}
-\ProvidesExplClass {westlakethesis} {\wlu@date} {\wlu@version} {\wlu@tldr}
 %    \end{macrocode}
 % \begin{macro}
 %   {
@@ -261,9 +270,8 @@ The Current Maintainer of this work is **Mingyu Xia**.
 \@@_msg_new:nn { not found module }
   { The ~ WestlakeThesis ~ module ~ `#1' ~ not ~ found. }
 %    \end{macrocode}
-% \begin{macro}{\@@_load_module:n, \@@_provide_module:n}
-% Functions for loading module in \file{westlakethesis.cls} and providing module
-% in \file{wlu-*.code.tex}.
+% \begin{macro}{\@@_load_module:n}
+% Functions for loading module in \file{westlakethesis.cls}.
 %    \begin{macrocode}
 \cs_new_protected_nopar:Npn \@@_load_module:n #1
   {
@@ -273,21 +281,14 @@ The Current Maintainer of this work is **Mingyu Xia**.
           { \@@_msg_error:nn { not found module } { ##1 } }
       }
   }
-\cs_new_protected_nopar:Npn \@@_provide_module:n #1
-  {
-    \ProvidesExplFile { wlu-#1.code.tex } { \wlu@date } { \wlu@version }
-      {WestlakeThesis ~ \text_titlecase:n {#1} ~ Module}
-  }
 %    \end{macrocode}
 % \end{macro}
 % Load the |driver|, |kernel|, |params|, and |layout| modules respectively.
 % \begin{itemize}
-%   \item |driver|: Loads the base class, required packages, and initially
-%   configure them.
-%   \item |kernel|: Provides inner functions, which will be used in the
-%   |layout| module.
-%   \item |params|: Stores all of the constant variables.
-%   \item |layout|: Provides the format of Westlake University dissertations.
+%   \item |driver|: Loading the base class and required packages.
+%   \item |kernel|: Inner functions for the |layout| module.
+%   \item |params|: Storing the constant variables.
+%   \item |layout|: Formats of Westlake University dissertations.
 % \end{itemize}
 %    \begin{macrocode}
 \@@_load_module:n { driver, kernel, params, layout }
@@ -354,10 +355,6 @@ The Current Maintainer of this work is **Mingyu Xia**.
 % Start the optionlist |wlu-driver| for \pkg{l3docstrip}.
 %    \begin{macrocode}
 %<*wlu-driver>
-%    \end{macrocode}
-% Provide the |driver| module.
-%    \begin{macrocode}
-\@@_provide_module:n { driver }
 %    \end{macrocode}
 % Prevent the warnings raised by \pkg{xeCJK} (valid for \hologo{XeTeX})
 % when redefining fonts.
@@ -429,10 +426,6 @@ The Current Maintainer of this work is **Mingyu Xia**.
 % Start the optionlist |wlu-kernel| for \pkg{l3docstrip}.
 %    \begin{macrocode}
 %<*wlu-kernel>
-%    \end{macrocode}
-% Provide the |kernel| module.
-%    \begin{macrocode}
-\@@_provide_module:n { kernel }
 %    \end{macrocode}
 % \begin{macro}{\@@_parse_slash_ab:c}
 % This function is used for parsing the binary sequence variable \cs{\#1}
@@ -567,7 +560,7 @@ The Current Maintainer of this work is **Mingyu Xia**.
 % When the |bibsource| key is assigned in \tn{westlakeset},
 % it will output the complex bibliography;
 % when the |bibsource| key is not assigned,
-% it will output only a chapter title \fbox{|参考文献|}.
+% it will output only a chapter title.
 %    \begin{macrocode}
 \hook_gput_code:nnn { env / document / before } { . }
   {
@@ -598,10 +591,6 @@ The Current Maintainer of this work is **Mingyu Xia**.
 % Start the optionlist |wlu-params| for \pkg{l3docstrip}.
 %    \begin{macrocode}
 %<*wlu-params>
-%    \end{macrocode}
-% Provide the |params| module.
-%    \begin{macrocode}
-\@@_provide_module:n { params }
 %    \end{macrocode}
 % \begin{variable}{\l_@@_school_en_prop, \l_@@_school_cn_prop}
 % Storing the aliases of the English and Chinese names of schools into 
@@ -716,10 +705,6 @@ The Current Maintainer of this work is **Mingyu Xia**.
 %    \begin{macrocode}
 %<*wlu-layout>
 %    \end{macrocode}
-% Provide the |layout| module.
-%    \begin{macrocode}
-\@@_provide_module:n { layout }
-%    \end{macrocode}
 % Configure the geometry.
 %    \begin{macrocode}
 \geometry{a4paper, hmargin = 1.25in, vmargin = 1in}
@@ -769,7 +754,7 @@ The Current Maintainer of this work is **Mingyu Xia**.
           \parbox { 10\ccwd } { \centering \l_@@_set_title_tl_a }
         \group_end:
       \end{center}
-      \vspace{4.35\baselineskip}
+      \vfill
       \begin{center}
         \linespread{1.35} \@@_fontsize:nn { cn } { 3 }
         \begin{tabular} { p { 4\ccwd } @{：} p { 15ex } }
@@ -789,10 +774,11 @@ The Current Maintainer of this work is **Mingyu Xia**.
           \@@_center_box:nnn {  15ex  } { -4.5pt   }
             { \l_@@_set_PI_tl_a       } \\
         \end{tabular}
-        \par \vspace{3.15\baselineskip}
+        \par \vspace{3.5\baselineskip}
         \@@_fontsize:nn { cn } { 3 }
         \@@_kernel_year:n { cn } \@@_kernel_month:n { cn }
       \end{center}
+      \vspace*{1.25\baselineskip}
     \end{titlepage}
   }
 \cs_new_protected:Nn \@@_maketitle_en:
@@ -837,7 +823,7 @@ The Current Maintainer of this work is **Mingyu Xia**.
             )
         \group_end:
       \end{center}
-      \vspace{5.15\baselineskip}
+      \vfill
       \begin{center}
         \linespread{1.35} \@@_fontsize:nn { cn } { 3 } \sffamily \selectfont
         \begin{tabular}
@@ -861,10 +847,11 @@ The Current Maintainer of this work is **Mingyu Xia**.
           \@@_center_box:nnn {  15ex  } { -4.8pt   }
             { \l_@@_set_PI_tl_b        } \\
         \end{tabular}
-        \par \vspace{3.9\baselineskip}
+        \par \vspace{3.5\baselineskip}
         \@@_fontsize:nn { cn } { 3 }
         \@@_kernel_month:n { en }, \space \@@_kernel_year:n  { en }
       \end{center}
+      \vspace*{1.25\baselineskip}
     \end{titlepage}
   }
 %    \end{macrocode}
@@ -1049,4 +1036,5 @@ The Current Maintainer of this work is **Mingyu Xia**.
 %<@@=>
 %    \end{macrocode}
 % \end{implementation}
+% \clearpage
 % \PrintIndex
