@@ -25,6 +25,8 @@
 %                                   wu-kernel.code.tex,                 *
 %                                   wu-params.code.tex,                 *
 %                                   wu-layout.code.tex,                 *
+%                                   wu-beamer.code.tex,                 *
+%                                   wu-poster.code.tex,                 *
 %                                   wu-l3xdoc.code.tex,                 *
 %           the documentation files westlakethesis.pdf,                 *
 %                               and README.md.                          *
@@ -103,7 +105,7 @@ The Current Maintainer of this work is **Mingyu Xia**.
 %</internal>
 %
 %<*wu-class|wu-driver|wu-kernel|wu-params|wu-layout|wu-beamer|wu-poster|wu-l3xdoc>
-%<+!driver>\GetIdInfo $Id: westlakethesis.dtx v0.0.1 2026-05-20 myhsia<xiamingyu@westlake.edu.cn>$
+%<+!driver>\GetIdInfo $Id: westlakethesis.dtx v0.0.1 2026-05-30 myhsia<xiamingyu@westlake.edu.cn>$
 %<wu-class>  {LaTeX Template Bundle for Westlake University (WESTLAKE)}
 %<wu-class>\ProvidesExplClass {\ExplFileName}
 %<wu-driver>  {Loading the base class and required packages (WESTLAKE)}
@@ -408,7 +410,8 @@ The Current Maintainer of this work is **Mingyu Xia**.
 \clist_new:N \g_@@_required_modules_clist
 \keys_define:nn { @@ / classoption }
   {
-    mode          .choices:nn = { thesis, l3xdoc, beamer, poster } {},
+    mode          .choices:nn =
+      { thesis, l3xdoc, beamer, poster } {},
     mode          .default:n  = { thesis },
     mode / thesis .code:n     =
       {
@@ -418,7 +421,10 @@ The Current Maintainer of this work is **Mingyu Xia**.
     mode / l3xdoc .code:n     =
       { \clist_gset:Nn \g_@@_required_modules_clist { l3xdoc } },
     mode / beamer .code:n     =
-      { \clist_gset:Nn \g_@@_required_modules_clist { beamer } },
+      {
+        \clist_gset:Nn \g_@@_required_modules_clist
+          { beamer, kernel, params }
+      },
     mode / poster .code:n     =
       { \clist_gset:Nn \g_@@_required_modules_clist { poster } },
     mode / unknown.code:n     =
@@ -436,7 +442,7 @@ The Current Maintainer of this work is **Mingyu Xia**.
 \@onlypreamble \westlakeset
 \NewDocumentCommand \westlakeset { m }
   {
-    \keys_set:nn { @@ / set } {#1}
+    \keys_set:nn { thesis / set } {#1}
 %    \end{macrocode}
 % Parsing the bilingualism of the items |title|, |school|, |subject|, |author|,
 % and |PI| after filling information, then decide
@@ -460,9 +466,9 @@ The Current Maintainer of this work is **Mingyu Xia**.
 %     \l_@@_set_master_bool,
 %     \l_@@_set_bib_str,
 %   }
-% Key–value definitions for the \tn{westlakeset} command.
+% Key–value definitions for the |thesis| mode.
 %    \begin{macrocode}
-\keys_define:nn { @@ / set }
+\keys_define:nn { thesis / set }
   {
     id        .tl_set:N   = \l_@@_set_id_tl,
       id      .initial:n  = { \int_value:w \c_sys_year_int 0000000 },
@@ -649,7 +655,11 @@ The Current Maintainer of this work is **Mingyu Xia**.
 \cs_new_nopar:Npn \@@_fontsize:nn #1#2
   {
     \@@_kernel_bilingual:nnn {#1}
-      { \fontsize     {#2} { \fp_eval:n { #2 * 6 / 5 }} \selectfont }
+      {
+        \fontsize
+        { \dim_to_decimal:n { #2 bp } }
+        { \dim_to_decimal:n { (#2 bp) * 6 / 5 } } \selectfont
+      }
       { \ctex_zihao:n {#2}                                          }
   }
 %    \end{macrocode}
@@ -668,13 +678,13 @@ The Current Maintainer of this work is **Mingyu Xia**.
           \or: October \or: November \or: December
         \fi:
       }
-      { \zhdigits { \int_value:w \c_sys_month_int } 月 }
+      { \zhnum_digits:Nn \c_false_bool { \int_value:w \c_sys_month_int } 月 }
   }
 \cs_new_protected_nopar:Npn \@@_kernel_year:n #1
   {
     \@@_kernel_bilingual:nnn {#1}
       { \int_value:w \c_sys_year_int }
-      { \zhdigits { \int_value:w \c_sys_year_int  } 年 }
+      { \zhnum_digits:Nn \c_false_bool { \int_value:w \c_sys_year_int  } 年 }
   }
 %    \end{macrocode}
 % \end{macro}
@@ -720,7 +730,7 @@ The Current Maintainer of this work is **Mingyu Xia**.
 %<*wu-params>
 %    \end{macrocode}
 % \begin{variable}{\l_@@_school_en_prop, \l_@@_school_cn_prop}
-% Storing the aliases of the English and Chinese names of schools into 
+% Storing the aliases of the English and Chinese names of schools into
 % two property lists.
 %    \begin{macrocode}
 \prop_new:N \l_@@_school_en_prop
@@ -769,7 +779,7 @@ The Current Maintainer of this work is **Mingyu Xia**.
 \hbox_gset:Nn \l_@@_cover_id_box { 0 }
 \hbox_gset:Nn \l_@@_cover_code_box { School ~ Code: }
 \hbox_gset:Nn \l_@@_cover_en_table_box
-  { \@@_fontsize:nn { cn } { 3 } \sffamily Supervisor: }
+  { \@@_fontsize:nn { en } { 16 } \sffamily Supervisor: }
 \dim_const:Nn \l_@@_cover_id_dim
   { 13 \box_wd:N \l_@@_cover_id_box }
 \dim_const:Nn \l_@@_cover_code_dim
@@ -830,7 +840,7 @@ The Current Maintainer of this work is **Mingyu Xia**.
 %    \end{macrocode}
 % Configure the geometry.
 %    \begin{macrocode}
-\geometry{a4paper, hmargin = 1.25in, vmargin = 1in}
+\geometry { a4paper, hmargin = 1.25in, vmargin = 1in }
 %    \end{macrocode}
 % \begin{macro}{\maketitle}
 % \begin{macro}{\@@_maketitle_cn:, \@@_maketitle_en:}
@@ -1150,6 +1160,28 @@ The Current Maintainer of this work is **Mingyu Xia**.
 %    \begin{macrocode}
 %</wu-layout>
 %    \end{macrocode}
+% \subsection{\texttt{wu-beamer.code.tex}}
+% Start the optionlist |wu-beamer| for \pkg{l3docstrip}.
+%    \begin{macrocode}
+%<*wu-beamer>
+%    \end{macrocode}
+% Loading the \cls{beamer} class.
+%    \begin{macrocode}
+\clist_gset:Nn \g_@@_base_class_opt_clist
+  { aspectratio = 1610 }
+\exp_args:NNV \LoadClass [ \g_@@_base_class_opt_clist ] { beamer }
+%    \end{macrocode}
+% Loading the \pkg{westlake} beamer theme.
+%    \begin{macrocode}
+\RequirePackage{libertine}
+\usetheme [ logobg = westlake-logo.pdf,    lbadge = westlake-badge-cn.pdf,
+            mainbg = westlake-paint-a.png, basebg = westlake-paint-b.png]
+          { westlake }
+%    \end{macrocode}
+% End the optionlist |wu-beamer| for \pkg{l3docstrip}.
+%    \begin{macrocode}
+%</wu-beamer>
+%    \end{macrocode}
 % \subsection{\texttt{wu-l3xdoc.code.tex}}
 % Start the optionlist |wu-l3xdoc| for \pkg{l3docstrip}.
 %    \begin{macrocode}
@@ -1193,6 +1225,14 @@ The Current Maintainer of this work is **Mingyu Xia**.
 \newlist{keyval}{itemize}{10}
 \setlist[keyval]{leftmargin = 0pt, labelsep = 0pt}
 %    \end{macrocode}
+% \begin{macro}[int]{\HoLogo@Westlake}
+%    \begin{macrocode}
+\def \HoLogo@Westlake #1
+  {
+    WESTLAKE
+  }
+%    \end{macrocode}
+% \end{macro}
 % End the optionlist |wu-l3xdoc| for \pkg{l3docstrip}.
 %    \begin{macrocode}
 %</wu-l3xdoc>
