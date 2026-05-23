@@ -21,10 +21,10 @@
 %   This work consists of the files westlakethesis.dtx,                 *
 %                                   westlakethesis.ins,                 *
 %                 the derived files westlakethesis.cls,                 *
-%                                   wu-driver.code.tex,                 *
+%                                   wu-depend.code.tex,                 *
 %                                   wu-kernel.code.tex,                 *
 %                                   wu-params.code.tex,                 *
-%                                   wu-layout.code.tex,                 *
+%                                   wu-thesis.code.tex,                 *
 %                                   wu-beamer.code.tex,                 *
 %                                   wu-poster.code.tex,                 *
 %                                   wu-l3xdoc.code.tex,                 *
@@ -104,26 +104,26 @@ The Current Maintainer of this work is **Mingyu Xia**.
 \fi
 %</internal>
 %
-%<*wu-class|wu-driver|wu-kernel|wu-params|wu-layout|wu-beamer|wu-poster|wu-l3xdoc>
+%<*class|depend|kernel|params|thesis|beamer|poster|l3xdoc>
 %<+!driver>\GetIdInfo $Id: westlakethesis.dtx v0.0.1 2026-05-30 myhsia<xiamingyu@westlake.edu.cn>$
-%<wu-class>  {LaTeX Template Bundle for Westlake University (WESTLAKE)}
-%<wu-class>\ProvidesExplClass {\ExplFileName}
-%<wu-driver>  {Loading the base class and required packages (WESTLAKE)}
-%<wu-driver>\ProvidesExplFile {wu-driver.code.tex}
-%<wu-kernel>  {Inner functions for the |layout| module (WESTLAKE)}
-%<wu-kernel>\ProvidesExplFile {wu-kernel.code.tex}
-%<wu-params>  {Formats of Westlake University dissertations (WESTLAKE)}
-%<wu-params>\ProvidesExplFile {wu-params.code.tex}
-%<wu-layout>  {Storing the constant variables (WESTLAKE)}
-%<wu-layout>\ProvidesExplFile {wu-layout.code.tex}
-%<wu-beamer>  {Documentation (WESTLAKE)}
-%<wu-beamer>\ProvidesExplFile {wu-beamer.code.tex}
-%<wu-poster>  {Documentation (WESTLAKE)}
-%<wu-poster>\ProvidesExplFile {wu-poster.code.tex}
-%<wu-l3xdoc>  {Documentation (WESTLAKE)}
-%<wu-l3xdoc>\ProvidesExplFile {wu-l3xdoc.code.tex}
+%<class>  {LaTeX Template Bundle for Westlake University (WESTLAKE)}
+%<class>\ProvidesExplClass {\ExplFileName}
+%<depend>  {Loading the base class and required packages (WESTLAKE)}
+%<depend>\ProvidesExplFile {wu-depend.code.tex}
+%<kernel>  {Inner functions for different modes (WESTLAKE)}
+%<kernel>\ProvidesExplFile {wu-kernel.code.tex}
+%<params>  {Storing the constant variables (WESTLAKE)}
+%<params>\ProvidesExplFile {wu-params.code.tex}
+%<thesis>  {Formats of Westlake University dissertations (WESTLAKE)}
+%<thesis>\ProvidesExplFile {wu-thesis.code.tex}
+%<beamer>  {Westlake University Beamer Template (WESTLAKE)}
+%<beamer>\ProvidesExplFile {wu-beamer.code.tex}
+%<poster>  {Westlake University Poster Template (WESTLAKE)}
+%<poster>\ProvidesExplFile {wu-poster.code.tex}
+%<l3xdoc>  {Documentation (WESTLAKE)}
+%<l3xdoc>\ProvidesExplFile {wu-l3xdoc.code.tex}
 %<!driver>  {\ExplFileDate} {\ExplFileVersion} {\ExplFileDescription}
-%</wu-class|wu-driver|wu-kernel|wu-params|wu-layout|wu-beamer|wu-poster|wu-l3xdoc>
+%</class|depend|kernel|params|thesis|beamer|poster|l3xdoc>
 %<*driver>
 \documentclass[mode = l3xdoc]{westlakethesis}
 \usepackage[scheme = plain, linespread = 1.3, fontset = lxgw]{ctex}
@@ -325,14 +325,14 @@ The Current Maintainer of this work is **Mingyu Xia**.
 %
 % \begin{implementation}
 % \section{The source code}
-% We use |wu| as the namespace.
+% Using |wu| as the namespace.
 %    \begin{macrocode}
 %<@@=wu>
 %    \end{macrocode}
 % \subsection{\texttt{westlakethesis.cls}}
-% Start the optionlist |wu-class| for \pkg{l3docstrip}.
+% Start the optionlist |class| for \pkg{l3docstrip}.
 %    \begin{macrocode}
-%<*wu-class>
+%<*class>
 %    \end{macrocode}
 % \begin{macro}
 %   {
@@ -344,14 +344,10 @@ The Current Maintainer of this work is **Mingyu Xia**.
 % Message management: private functions for creating new message and
 % broadcasting it as error, warning, or info.
 %    \begin{macrocode}
-\cs_new_protected:Npn \@@_msg_new:nn #1#2
-  { \msg_new:nnn     { WESTLAKEthesis } {#1} {#2} }
-\cs_new_protected:Npn \@@_msg_error:nn #1#2
-  { \msg_error:nnn   { WESTLAKEthesis } {#1} {#2} }
-\cs_new_protected:Npn \@@_msg_warning:nn #1#2
-  { \msg_warning:nnn { WESTLAKEthesis } {#1} {#2} }
-\cs_new_protected:Npn \@@_msg_info:nn #1#2
-  { \msg_info:nnn    { WESTLAKEthesis } {#1} {#2} }
+\cs_new_protected:Npn \@@_msg_new:nn     { \msg_new:nnn     { WESTLAKEthesis } }
+\cs_new_protected:Npn \@@_msg_error:nn   { \msg_error:nnn   { WESTLAKEthesis } }
+\cs_new_protected:Npn \@@_msg_warning:nn { \msg_warning:nnn { WESTLAKEthesis } }
+\cs_new_protected:Npn \@@_msg_info:nn    { \msg_info:nnn    { WESTLAKEthesis } }
 %    \end{macrocode}
 % \end{macro}
 % New message: |not found module|, will be used in \cs{@@_load_module:n}.
@@ -401,22 +397,31 @@ The Current Maintainer of this work is **Mingyu Xia**.
 % \end{macro}
 % Load the modules respectively under different modes.
 % \begin{itemize}
-%   \item |driver|: Loading the base class and required packages.
-%   \item |kernel|: Inner functions for the |layout| module.
+%   \item |depend|: Loading the dependencies: class and packages.
+%   \item |kernel|: Inner functions for the |thesis| module.
 %   \item |params|: Storing the constant variables.
-%   \item |layout|: Formats of Westlake University dissertations.
+%   \item |thesis|: Formats of Westlake University dissertations.
+%   \item |l3xdoc|: WESTLAKEthesis Documentation.
+%   \item |beamer|: Westlake University Beamer Template.
+%   \item |poster|: Westlake University Poster Template.
 % \end{itemize}
+% \begin{variable}{\g_@@_classoption_mode_str, \g_@@_required_modules_clist}
+% 
+% Loading the |thesis| mode by default.
 %    \begin{macrocode}
+\str_new:N \g_@@_classoption_mode_str
 \clist_new:N \g_@@_required_modules_clist
 \keys_define:nn { @@ / classoption }
   {
     mode          .choices:nn =
-      { thesis, l3xdoc, beamer, poster } {},
+      { thesis, l3xdoc, beamer, poster }
+      { \str_gset_eq:NN \g_@@_classoption_mode_str \l_keys_choice_str },
+    mode          .initial:n  = { thesis },
     mode          .default:n  = { thesis },
     mode / thesis .code:n     =
       {
         \clist_gset:Nn \g_@@_required_modules_clist
-          { driver, kernel, params, layout }
+          { depend, kernel, params, thesis }
       },
     mode / l3xdoc .code:n     =
       { \clist_gset:Nn \g_@@_required_modules_clist { l3xdoc } },
@@ -432,17 +437,22 @@ The Current Maintainer of this work is **Mingyu Xia**.
     unknown .code:n           = \@@_unknown_option:n {#1},
   }
 \keys_set:nn { @@ / classoption } { mode = thesis }
+%    \end{macrocode}
+% Process the class options and loading the corresponding modules.
+%    \begin{macrocode}
 \ProcessKeyOptions [ @@ / classoption ]
 \@@_load_module:N \g_@@_required_modules_clist
 %    \end{macrocode}
+% \end{variable}
 % \begin{macro}{\westlakeset}
 % \hologo{LaTeX2e} user's interface for filling information,
-% only valid in preamble.
+% only valid in preamble. The keys it accepts will be different under
+% different modes.
 %    \begin{macrocode}
 \@onlypreamble \westlakeset
 \NewDocumentCommand \westlakeset { m }
   {
-    \keys_set:nn { thesis / set } {#1}
+    \exp_args:No \keys_set:nn { \g_@@_classoption_mode_str / set } {#1}
 %    \end{macrocode}
 % Parsing the bilingualism of the items |title|, |school|, |subject|, |author|,
 % and |PI| after filling information, then decide
@@ -455,6 +465,11 @@ The Current Maintainer of this work is **Mingyu Xia**.
       { \bool_gset_true:N \l_@@_load_bib_bool }
   }
 %    \end{macrocode}
+% \end{macro}
+% End the optionlist |class| for \pkg{l3docstrip}.
+%    \begin{macrocode}
+%</class>
+%    \end{macrocode}
 % \begin{variable}
 %   {
 %     \l_@@_set_id_tl,
@@ -466,33 +481,33 @@ The Current Maintainer of this work is **Mingyu Xia**.
 %     \l_@@_set_master_bool,
 %     \l_@@_set_bib_str,
 %   }
-% Key–value definitions for the |thesis| mode.
+% Key–value definitions for different modes. Using the namespace for filtering.
+%    \begin{macrocode}
+%<*thesis|beamer|poster|l3xdoc>
+%    \end{macrocode}
 %    \begin{macrocode}
 \keys_define:nn { thesis / set }
   {
-    id        .tl_set:N   = \l_@@_set_id_tl,
-      id      .initial:n  = { \int_value:w \c_sys_year_int 0000000 },
     title     .tl_set:N   = \l_@@_set_title_tl,
-    school    .tl_set:N   = \l_@@_set_school_tl,
-    subject   .tl_set:N   = \l_@@_set_subject_tl,
     author    .tl_set:N   = \l_@@_set_author_tl,
-    PI        .tl_set:N   = \l_@@_set_PI_tl,
-    master    .bool_set:N = \l_@@_set_master_bool,
-      master  .initial:n  = false,
-      master  .default:n  = true,
     bibsource .str_set:N  = \l_@@_set_bib_str,
+%<thesis|beamer|poster>    subject   .tl_set:N   = \l_@@_set_subject_tl,
+%<thesis|beamer|poster>    school    .tl_set:N   = \l_@@_set_school_tl,
+%<thesis|beamer|poster>    PI        .tl_set:N   = \l_@@_set_PI_tl,
+%<thesis>    id        .tl_set:N   = \l_@@_set_id_tl,
+%<thesis>    master    .bool_set:N = \l_@@_set_master_bool,
+%<thesis>      master  .initial:n  = false,
+%<thesis>      master  .default:n  = true,
   }
 %    \end{macrocode}
-% \end{variable}
-% \end{macro}
-% End the optionlist |wu-class| for \pkg{l3docstrip}.
 %    \begin{macrocode}
-%</wu-class>
+%</thesis|beamer|poster|l3xdoc>
 %    \end{macrocode}
-% \subsection{\texttt{wu-driver.code.tex}}
-% Start the optionlist |wu-driver| for \pkg{l3docstrip}.
+% \end{variable}
+% \subsection{\texttt{wu-depend.code.tex}}
+% Start the optionlist |depend| for \pkg{l3docstrip}.
 %    \begin{macrocode}
-%<*wu-driver>
+%<*depend>
 %    \end{macrocode}
 % Prevent the warnings raised by \pkg{xeCJK} (valid for \hologo{XeTeX})
 % when redefining fonts.
@@ -555,14 +570,14 @@ The Current Maintainer of this work is **Mingyu Xia**.
       }
   }
 %    \end{macrocode}
-% End the optionlist |wu-driver| for \pkg{l3docstrip}.
+% End the optionlist |depend| for \pkg{l3docstrip}.
 %    \begin{macrocode}
-%</wu-driver>
+%</depend>
 %    \end{macrocode}
 % \subsection{\texttt{wu-kernel.code.tex}}
-% Start the optionlist |wu-kernel| for \pkg{l3docstrip}.
+% Start the optionlist |kernel| for \pkg{l3docstrip}.
 %    \begin{macrocode}
-%<*wu-kernel>
+%<*kernel>
 %    \end{macrocode}
 % \begin{macro}{\@@_parse_slash_ab:c}
 % This function is used for parsing the binary sequence variable \cs{\#1}
@@ -638,8 +653,8 @@ The Current Maintainer of this work is **Mingyu Xia**.
 % \end{macro}
 % \begin{macro}{\@@_signature_inline:n}
 % This function is used to include the signature image file inline, i.e.,
-% centering align to the text, in the text, with a height equal to 2.4 times
-% the current font size.
+% centering align to the text with a height equal to 2.4 times the current
+% font size.
 %    \begin{macrocode}
 \cs_new:Npn \@@_signature_inline:n #1
   {
@@ -659,8 +674,7 @@ The Current Maintainer of this work is **Mingyu Xia**.
         \fontsize
         { \dim_to_decimal:n { #2 bp } }
         { \dim_to_decimal:n { (#2 bp) * 6 / 5 } } \selectfont
-      }
-      { \ctex_zihao:n {#2}                                          }
+      } { \ctex_zihao:n {#2} }
   }
 %    \end{macrocode}
 % \end{macro}
@@ -720,14 +734,14 @@ The Current Maintainer of this work is **Mingyu Xia**.
   }
 %    \end{macrocode}
 % \end{macro}
-% End the optionlist |wu-kernel| for \pkg{l3docstrip}.
+% End the optionlist |kernel| for \pkg{l3docstrip}.
 %    \begin{macrocode}
-%</wu-kernel>
+%</kernel>
 %    \end{macrocode}
 % \subsection{\texttt{wu-params.code.tex}}
-% Start the optionlist |wu-params| for \pkg{l3docstrip}.
+% Start the optionlist |params| for \pkg{l3docstrip}.
 %    \begin{macrocode}
-%<*wu-params>
+%<*params>
 %    \end{macrocode}
 % \begin{variable}{\l_@@_school_en_prop, \l_@@_school_cn_prop}
 % Storing the aliases of the English and Chinese names of schools into
@@ -829,14 +843,14 @@ The Current Maintainer of this work is **Mingyu Xia**.
 \bool_new:N \l_@@_load_bib_bool
 %    \end{macrocode}
 % \end{variable}
-% End the optionlist |wu-params| for \pkg{l3docstrip}.
+% End the optionlist |params| for \pkg{l3docstrip}.
 %    \begin{macrocode}
-%</wu-params>
+%</params>
 %    \end{macrocode}
-% \subsection{\texttt{wu-layout.code.tex}}
-% Start the optionlist |wu-layout| for \pkg{l3docstrip}.
+% \subsection{\texttt{wu-thesis.code.tex}}
+% Start the optionlist |thesis| for \pkg{l3docstrip}.
 %    \begin{macrocode}
-%<*wu-layout>
+%<*thesis>
 %    \end{macrocode}
 % Configure the geometry.
 %    \begin{macrocode}
@@ -1136,7 +1150,7 @@ The Current Maintainer of this work is **Mingyu Xia**.
 %    \begin{macrocode}
 \ctex_set:nn { subsubsection }
   {
-    format+    = \ctex_zihao:n { -4 } \sffamily \mdseries \raggedright,
+    format+    = \@@_fontsize:nn { cn } { -4 } \sffamily \mdseries \raggedright,
     beforeskip = 13pt,     afterskip = 12pt,
     aftername  = \quad,    fixskip
   }
@@ -1156,14 +1170,14 @@ The Current Maintainer of this work is **Mingyu Xia**.
 \renewcommand \cftdotsep       { .5                         }
 \renewcommand \@pnumwidth      { 2ex                        }
 %    \end{macrocode}
-% End the optionlist |wu-layout| for \pkg{l3docstrip}.
+% End the optionlist |thesis| for \pkg{l3docstrip}.
 %    \begin{macrocode}
-%</wu-layout>
+%</thesis>
 %    \end{macrocode}
 % \subsection{\texttt{wu-beamer.code.tex}}
-% Start the optionlist |wu-beamer| for \pkg{l3docstrip}.
+% Start the optionlist |beamer| for \pkg{l3docstrip}.
 %    \begin{macrocode}
-%<*wu-beamer>
+%<*beamer>
 %    \end{macrocode}
 % Loading the \cls{beamer} class.
 %    \begin{macrocode}
@@ -1173,19 +1187,19 @@ The Current Maintainer of this work is **Mingyu Xia**.
 %    \end{macrocode}
 % Loading the \pkg{westlake} beamer theme.
 %    \begin{macrocode}
-\RequirePackage{libertine}
+\RequirePackage { libertine }
 \usetheme [ logobg = westlake-logo.pdf,    lbadge = westlake-badge-cn.pdf,
-            mainbg = westlake-paint-a.png, basebg = westlake-paint-b.png]
+            mainbg = westlake-paint-a.png, basebg = westlake-paint-b.png  ]
           { westlake }
 %    \end{macrocode}
-% End the optionlist |wu-beamer| for \pkg{l3docstrip}.
+% End the optionlist |beamer| for \pkg{l3docstrip}.
 %    \begin{macrocode}
-%</wu-beamer>
+%</beamer>
 %    \end{macrocode}
 % \subsection{\texttt{wu-l3xdoc.code.tex}}
-% Start the optionlist |wu-l3xdoc| for \pkg{l3docstrip}.
+% Start the optionlist |l3xdoc| for \pkg{l3docstrip}.
 %    \begin{macrocode}
-%<*wu-l3xdoc>
+%<*l3xdoc>
 %    \end{macrocode}
 % Loading the \cls{l3doc} class.
 %    \begin{macrocode}
@@ -1233,9 +1247,9 @@ The Current Maintainer of this work is **Mingyu Xia**.
   }
 %    \end{macrocode}
 % \end{macro}
-% End the optionlist |wu-l3xdoc| for \pkg{l3docstrip}.
+% End the optionlist |l3xdoc| for \pkg{l3docstrip}.
 %    \begin{macrocode}
-%</wu-l3xdoc>
+%</l3xdoc>
 %    \end{macrocode}
 % Restore the namespace.
 %    \begin{macrocode}
@@ -1245,7 +1259,7 @@ The Current Maintainer of this work is **Mingyu Xia**.
 % \clearpage
 % \PrintIndex
 % \iffalse
-%<*wu-class|wu-driver|wu-kernel|wu-params|wu-layout|wu-beamer|wu-poster|wu-l3xdoc>
+%<*class|depend|kernel|params|thesis|beamer|poster|l3xdoc>
 %<!driver>\file_input_stop:
-%</wu-class|wu-driver|wu-kernel|wu-params|wu-layout|wu-beamer|wu-poster|wu-l3xdoc>
+%</class|depend|kernel|params|thesis|beamer|poster|l3xdoc>
 % \fi
