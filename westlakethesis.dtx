@@ -27,7 +27,7 @@
 %                                   wu-thesis.code.tex,                 *
 %                                   wu-beamer.code.tex,                 *
 %                                   wu-poster.code.tex,                 *
-%                                   wu-l3xdoc.code.tex,                 *
+%                                   wu-usrdoc.code.tex,                 *
 %           the documentation files westlakethesis.pdf,                 *
 %                               and README.md.                          *
 % -----------------------------------------------------------------------
@@ -104,9 +104,9 @@ The Current Maintainer of this work is **Mingyu Xia**.
 \fi
 %</internal>
 %
-%<*class|depend|kernel|params|thesis|beamer|poster|l3xdoc>
+%<*class|depend|kernel|params|thesis|beamer|poster|usrdoc>
 %<+!driver>\GetIdInfo $Id: westlakethesis.dtx v0.0.1 2026-05-30 myhsia<myhsia@outlook.com>$
-% ^^A 高起点 小而精 研究型
+% ^^A «Westlake University»  «西湖大学»  高起点 小而精 研究型
 % ^^A High Starting Point, Small and Elite, Research-oriented
 %<class>  {LaTeX Template Bundle for Westlake University (WESTLAKE)}
 %<class>\ProvidesExplClass {\ExplFileName}
@@ -122,18 +122,20 @@ The Current Maintainer of this work is **Mingyu Xia**.
 %<beamer>\ProvidesExplFile {wu-beamer.code.tex}
 %<poster>  {Westlake University Poster Template (WESTLAKE)}
 %<poster>\ProvidesExplFile {wu-poster.code.tex}
-%<l3xdoc>  {Documentation (WESTLAKE)}
-%<l3xdoc>\ProvidesExplFile {wu-l3xdoc.code.tex}
+%<usrdoc>  {Documentation (WESTLAKE)}
+%<usrdoc>\ProvidesExplFile {wu-usrdoc.code.tex}
 %<!driver>  {\ExplFileDate} {\ExplFileVersion} {\ExplFileDescription}
-%</class|depend|kernel|params|thesis|beamer|poster|l3xdoc>
+%</class|depend|kernel|params|thesis|beamer|poster|usrdoc>
 %<*driver>
-\documentclass[mode = l3xdoc]{westlakethesis}
+\documentclass[mode = usrdoc]{westlakethesis}
 \usepackage[scheme = plain, linespread = 1.3, fontset = lxgw]{ctex}
 \usepackage[osf, mono = false]{libertine}
 \usepackage{pdfpages}
 \makeindex
 \begin{document}
   \DocInput{\jobname.dtx}
+  \clearpage
+  \PrintIndex
 \end{document}
 %</driver>
 % \fi
@@ -193,12 +195,11 @@ The Current Maintainer of this work is **Mingyu Xia**.
 %   Generates the cover page.
 % \end{function}
 %
-% \DescribeEnv{abstract}^^A
+% \noindent \DescribeEnv{abstract}^^A
 % Inputs the abstract.
-% It accepts one optional argument to determine the language of abstract.
+% It accepts one optional argument to choose the language.
 % \begin{syntax}
-%   |\begin{abstract}[en] ... \end{abstract}|\\
-%   |\begin{abstract}[cn] ... \end{abstract}|\\
+%   \cs{begin}|{abstract}| \oarg{language} \meta{context} \cs{end}|{abstract}|
 % \end{syntax}
 %
 % \begin{function}{\keywords}
@@ -215,7 +216,7 @@ The Current Maintainer of this work is **Mingyu Xia**.
 %
 % \begin{function}{\commitment}
 %   \begin{syntax}
-%   \tn{commitment} \oarg{Comma-separated list}
+%   \tn{commitment} \oarg{comma-separated list}
 %   \end{syntax}
 %   This command is used to generate the commitment page.
 %   It accepts one optional argument to include the signatures and dates, the
@@ -284,12 +285,11 @@ The Current Maintainer of this work is **Mingyu Xia**.
 %   生成封面页.
 % \end{function}
 %
-% \DescribeEnv{abstract}
+% \noindent \DescribeEnv{abstract}^^A
 % 输入摘要.
 % 其接受一个可选参数用于选择摘要的语言.
 % \begin{syntax}
-%   |\begin{abstract}[en] ... \end{abstract}|\\
-%   |\begin{abstract}[cn] ... \end{abstract}|\\
+%   \cs{begin}|{abstract}| \oarg{language} \meta{context} \cs{end}|{abstract}|
 % \end{syntax}
 %
 % \begin{function}{\keywords}
@@ -336,6 +336,17 @@ The Current Maintainer of this work is **Mingyu Xia**.
 %    \begin{macrocode}
 %<*class>
 %    \end{macrocode}
+% Save the SVN field variables.
+%    \begin{macrocode}
+\tl_greplace_all:Nnn \ExplFileDate {/} {-}
+\tl_gset_eq:NN \g_@@_date_tl \ExplFileDate
+\tl_gset_eq:NN \g_@@_version_tl \ExplFileVersion
+\hook_gput_code:nnn { env / document / before } {.}
+  {
+    \tl_gset_eq:NN \ExplFileDate    \g_@@_date_tl
+    \tl_gset_eq:NN \ExplFileVersion \g_@@_version_tl
+  }
+%    \end{macrocode}
 % \begin{macro}
 %   {
 %     \@@_msg_new:nn,
@@ -375,7 +386,7 @@ The Current Maintainer of this work is **Mingyu Xia**.
         \exp_args:NNx \clist_gput_right:Nn \g_@@_base_class_opt_clist
           { \l_keys_key_str = \exp_not:n {#1} }
       }
-}
+  }
 %    \end{macrocode}
 % \begin{variable}{\g_@@_base_class_opt_clist}
 % Variable for storing basic class options.
@@ -397,18 +408,17 @@ The Current Maintainer of this work is **Mingyu Xia**.
   }
 %    \end{macrocode}
 % \end{macro}
-% Load the modules respectively under different modes.
+% Under different modes, the required modules will be loaded.
 % \begin{itemize}
 %   \item |depend|: Loading the dependencies: class and packages.
 %   \item |kernel|: Inner functions for the |thesis| module.
 %   \item |params|: Storing the constant variables.
 %   \item |thesis|: Formats of Westlake University dissertations.
-%   \item |l3xdoc|: WESTLAKEthesis Documentation.
 %   \item |beamer|: Westlake University Beamer Template.
 %   \item |poster|: Westlake University Poster Template.
+%   \item |usrdoc|: WESTLAKEthesis Documentation.
 % \end{itemize}
 % \begin{variable}{\g_@@_classoption_mode_str, \g_@@_required_modules_clist}
-% 
 % Loading the |thesis| mode by default.
 %    \begin{macrocode}
 \str_new:N \g_@@_classoption_mode_str
@@ -416,7 +426,7 @@ The Current Maintainer of this work is **Mingyu Xia**.
 \keys_define:nn { @@ / classoption }
   {
     mode          .choices:nn =
-      { thesis, l3xdoc, beamer, poster }
+      { thesis, usrdoc, beamer, poster }
       { \str_gset_eq:NN \g_@@_classoption_mode_str \l_keys_choice_str },
     mode          .initial:n  = { thesis },
     mode          .default:n  = { thesis },
@@ -425,8 +435,8 @@ The Current Maintainer of this work is **Mingyu Xia**.
         \clist_gset:Nn \g_@@_required_modules_clist
           { depend, kernel, params, thesis }
       },
-    mode / l3xdoc .code:n     =
-      { \clist_gset:Nn \g_@@_required_modules_clist { l3xdoc } },
+    mode / usrdoc .code:n     =
+      { \clist_gset:Nn \g_@@_required_modules_clist { usrdoc } },
     mode / beamer .code:n     =
       {
         \clist_gset:Nn \g_@@_required_modules_clist
@@ -449,22 +459,14 @@ The Current Maintainer of this work is **Mingyu Xia**.
 % \begin{macro}{\westlakeset}
 % \hologo{LaTeX2e} user's interface for filling information,
 % only valid in preamble. The keys it accepts will be different under
-% different modes.
+% different modes. Then load the auxiliary function if it has been defined in
+% current mode.
 %    \begin{macrocode}
 \@onlypreamble \westlakeset
 \NewDocumentCommand \westlakeset { m }
   {
     \exp_args:No \keys_set:nn { \g_@@_classoption_mode_str / set } {#1}
-%    \end{macrocode}
-% Parsing the bilingualism of the items |title|, |school|, |subject|, |author|,
-% and |PI| after filling information, then decide
-% \hyperlink{bool:gbt7714_load}{whether to load the \pkg{gbt7714} package} by
-% \hypertarget{bool:gbt7714_set}{setting the boolean \cs{l_@@_load_bib_bool}}.
-%    \begin{macrocode}
-    \clist_map_inline:nn { title, school, subject, author, PI }
-      { \@@_parse_slash_ab:c { l_@@_set_##1_tl } }
-    \str_if_empty:NF \l_@@_set_bib_str
-      { \bool_gset_true:N \l_@@_load_bib_bool }
+    \cs_if_exist_use:N \@@_westlakeset_aux:
   }
 %    \end{macrocode}
 % \end{macro}
@@ -474,36 +476,55 @@ The Current Maintainer of this work is **Mingyu Xia**.
 %    \end{macrocode}
 % \begin{variable}
 %   {
-%     \l_@@_set_id_tl,
 %     \l_@@_set_title_tl,
-%     \l_@@_set_school_tl,
-%     \l_@@_set_subject_tl,
 %     \l_@@_set_author_tl,
-%     \l_@@_set_PI_tl,
-%     \l_@@_set_master_bool,
 %     \l_@@_set_bib_str,
+%     \l_@@_set_subject_tl,
+%     \l_@@_set_school_tl,
+%     \l_@@_set_PI_tl,
+%     \l_@@_set_id_tl,
+%     \l_@@_set_master_bool,
 %   }
 % Key–value definitions for different modes. Using the namespace for filtering.
 %    \begin{macrocode}
-%<*thesis|beamer|poster|l3xdoc>
+%<*thesis|beamer|poster|usrdoc>
 %    \end{macrocode}
 %    \begin{macrocode}
 \keys_define:nn { thesis / set }
   {
     title     .tl_set:N   = \l_@@_set_title_tl,
     author    .tl_set:N   = \l_@@_set_author_tl,
-    bibsource .str_set:N  = \l_@@_set_bib_str,
-%<thesis|beamer|poster>    subject   .tl_set:N   = \l_@@_set_subject_tl,
-%<thesis|beamer|poster>    school    .tl_set:N   = \l_@@_set_school_tl,
-%<thesis|beamer|poster>    PI        .tl_set:N   = \l_@@_set_PI_tl,
+    date      .tl_set:N   = \l_@@_set_date_tl,
+%<!usrdoc>    bibsource .str_set:N  = \l_@@_set_bib_str,
+%<!usrdoc>    subject   .tl_set:N   = \l_@@_set_subject_tl,
+%<thesis>    school    .tl_set:N   = \l_@@_set_school_tl,
+%<thesis>    PI        .tl_set:N   = \l_@@_set_PI_tl,
 %<thesis>    id        .tl_set:N   = \l_@@_set_id_tl,
 %<thesis>    master    .bool_set:N = \l_@@_set_master_bool,
 %<thesis>      master  .initial:n  = false,
 %<thesis>      master  .default:n  = true,
   }
 %    \end{macrocode}
+% The auxiliary function of \cs{westlakeset} for different modes.
+% Parsing the bilingualism of the items |title|, |school|, |subject|, |author|,
+% and |PI| after filling information, then decide
+% \hyperlink{bool:gbt7714_load}{whether to load the \pkg{gbt7714} package} by
+% \hypertarget{bool:gbt7714_set}{setting the boolean \cs{l_@@_load_bib_bool}}.
 %    \begin{macrocode}
-%</thesis|beamer|poster|l3xdoc>
+\cs_new_protected:Npn \@@_westlakeset_aux:
+  {
+%<thesis>    \clist_map_inline:nn { title, author, subject, school, PI }
+%<beamer|poster>    \clist_map_inline:nn { title, author, subject }
+%<!usrdoc>      { \@@_parse_slash_ab:c { l_@@_set_##1_tl } }
+%<beamer>    \title  [ \l_@@_set_title_tl_b  ] { \l_@@_set_title_tl_a  }
+%<beamer>    \author [ \l_@@_set_author_tl_b ] { \l_@@_set_author_tl_a }
+%<beamer>    \date   { \l_@@_set_date_tl    }
+%<!usrdoc>    \str_if_empty:NF \l_@@_set_bib_str
+%<!usrdoc>      { \bool_gset_true:N \l_@@_load_bib_bool }
+  }
+%    \end{macrocode}
+%    \begin{macrocode}
+%</thesis|beamer|poster|usrdoc>
 %    \end{macrocode}
 % \end{variable}
 % \subsection{\texttt{wu-depend.code.tex}}
@@ -1024,7 +1045,7 @@ The Current Maintainer of this work is **Mingyu Xia**.
   }
 %    \end{macrocode}
 % \end{macro}
-% \DescribeEnv{abstract}
+% \noindent \DescribeEnv{abstract}^^A
 % Generate the abstract in English and Chinese, and the command \tn{keywords}
 % inside this environment will appear as English or Chinese version due to |#1|.
 %    \begin{macrocode}
@@ -1195,7 +1216,8 @@ The Current Maintainer of this work is **Mingyu Xia**.
 %    \end{macrocode}
 % Loading the \pkg{westlake} beamer theme.
 %    \begin{macrocode}
-\RequirePackage { libertine }
+\RequirePackage [ mono = false ] { libertine }
+\RequirePackage { anyfontsize }
 \usetheme [ logobg = westlake-logo.pdf,    lbadge = westlake-badge-cn.pdf,
             mainbg = westlake-paint-a.png, basebg = westlake-paint-b.png  ]
           { westlake }
@@ -1204,10 +1226,10 @@ The Current Maintainer of this work is **Mingyu Xia**.
 %    \begin{macrocode}
 %</beamer>
 %    \end{macrocode}
-% \subsection{\texttt{wu-l3xdoc.code.tex}}
-% Start the optionlist |l3xdoc| for \pkg{l3docstrip}.
+% \subsection{\texttt{wu-usrdoc.code.tex}}
+% Start the optionlist |usrdoc| for \pkg{l3docstrip}.
 %    \begin{macrocode}
-%<*l3xdoc>
+%<*usrdoc>
 %    \end{macrocode}
 % Loading the \cls{l3doc} class.
 %    \begin{macrocode}
@@ -1215,16 +1237,8 @@ The Current Maintainer of this work is **Mingyu Xia**.
   { 11pt, letterpaper, cs-break = true }
 \exp_args:NNV \LoadClass [ \g_@@_base_class_opt_clist ] { l3doc }
 %    \end{macrocode}
-% Then suppress the warning, and patch the \tn{ExplFileDate} variable.
+% Suppress the warning.
 %    \begin{macrocode}
-\tl_greplace_all:Nnn \ExplFileDate {/} {-}
-\tl_gset_eq:NN \g_@@_date_tl \ExplFileDate
-\tl_gset_eq:NN \g_@@_version_tl \ExplFileVersion
-\hook_gput_code:nnn { env / document / before } {.}
-  {
-    \tl_gset_eq:NN \ExplFileDate    \g_@@_date_tl
-    \tl_gset_eq:NN \ExplFileVersion \g_@@_version_tl
-  }
 \msg_redirect_module:nnn { l3doc } { warning } { none }
 \DeclareDocumentCommand \mail { m } { \href{mailto:#1}{\ttfamily #1} }
 \DeclareDocumentCommand \key { s m }
@@ -1255,19 +1269,17 @@ The Current Maintainer of this work is **Mingyu Xia**.
   }
 %    \end{macrocode}
 % \end{macro}
-% End the optionlist |l3xdoc| for \pkg{l3docstrip}.
+% End the optionlist |usrdoc| for \pkg{l3docstrip}.
 %    \begin{macrocode}
-%</l3xdoc>
+%</usrdoc>
 %    \end{macrocode}
 % Restore the namespace.
 %    \begin{macrocode}
 %<@@=>
 %    \end{macrocode}
-% \end{implementation}
-% \clearpage
-% \PrintIndex
 % \iffalse
-%<*class|depend|kernel|params|thesis|beamer|poster|l3xdoc>
+%<*class|depend|kernel|params|thesis|beamer|poster|usrdoc>
 %<!driver>\file_input_stop:
-%</class|depend|kernel|params|thesis|beamer|poster|l3xdoc>
+%</class|depend|kernel|params|thesis|beamer|poster|usrdoc>
 % \fi
+% \end{implementation}
