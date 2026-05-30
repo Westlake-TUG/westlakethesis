@@ -127,8 +127,19 @@ The Current Maintainer of this work is **Mingyu Xia**.
 %<!driver>  {\ExplFileDate} {\ExplFileVersion} {\ExplFileDescription}
 %</class|depend|kernel|params|thesis|beamer|poster|usrdoc>
 %<*driver>
+\PassOptionsToPackage{quiet}{xeCJK}
 \documentclass[mode = usrdoc]{westlakethesis}
 \usepackage[scheme = plain, linespread = 1.3, fontset = lxgw]{ctex}
+\setCJKmonofont [ Extension = .ttf, Scale = .76,
+  BoldFont       = MapleMono-CN-Bold,
+  ItalicFont     = MapleMono-CN-Italic,
+  BoldItalicFont = MapleMono-CN-BoldItalic
+] {MapleMono-CN-Regular}
+\setmonofont    [ Extension = .ttf, Scale = .76,
+  BoldFont       = MapleMono-CN-Bold,
+  ItalicFont     = MapleMono-CN-Italic,
+  BoldItalicFont = MapleMono-CN-BoldItalic
+] {MapleMono-CN-Regular}
 \usepackage[osf, mono = false]{libertine}
 \usepackage{pdfpages}
 \makeindex
@@ -165,9 +176,7 @@ The Current Maintainer of this work is **Mingyu Xia**.
 % Configure the information of the thesis, and shoulde be used only within the
 % preamble. Its mandatory argument accepts the following key-values:
 % \begin{keyval}
-%   \item[\key{id}] \val{token list}: Configure the student ID.
-%   \item[\key{title}] \val{token list}: Configure the title,
-%   with the bilingual separated with a slash |/|.
+%   \item[\key{id}] \val{text}: Configure the student ID.
 %   \item[\key{school}] \val{key}: Configure the school,
 %   only the abbreviation is accepted. The template can map it to the full name
 %   automatically then output on the bilingual covers.
@@ -179,11 +188,8 @@ The Current Maintainer of this work is **Mingyu Xia**.
 %     \item [|medicine|, |med|]: School of Medicine
 %   \end{description}
 %   \end{multicols}
-%   \item[\key{subject}] \val{token list}: Configure the subject,
-%   with the bilingual separated with a slash |/|.
-%   \item[\key{author}] \val{token list}: Configure the author,
-%   with the bilingual separated with a slash |/|.
-%   \item[\key{PI}] \val{token list}: Configure the supervisor,
+%   \item[\key{title, subject, author, PI}] \val{text}:
+%   Configure the title, subject, author, supervisor,
 %   with the bilingual separated with a slash |/|.
 %   \item[\key{master}] \val \TFF: Switch the format to Master.
 %   \item[\key{bibsource}] \val{string}: Configure the source of
@@ -257,9 +263,7 @@ The Current Maintainer of this work is **Mingyu Xia**.
 % 设置论文信息, 仅限在导言区使用.
 % 其强制参数接受如下键值对:
 % \begin{keyval}
-%   \item[\key{id}] \val{token list}: 设置学号信息.
-%   \item[\key{title}] \val{token list}: 设置论文标题,
-%   中文标题与英文标题之间需以斜线 |/| 分割.
+%   \item[\key{id}] \val{text}: 设置学号信息.
 %   \item[\key{school}] \val{key}: 设置所在学院,
 %   仅接受学院简称. 模板会自动将简称映射到全称并输出在对应的中英文封面上.
 %   \begin{multicols}{2}
@@ -270,14 +274,11 @@ The Current Maintainer of this work is **Mingyu Xia**.
 %     \item [|medicine|, |med|]: 医学院
 %   \end{description}
 %   \end{multicols}
-%   \item[\key{subject}] \val{token list}: 设置所属专业,
-%   中文专业名称与英文专业名称之间需以斜线 |/| 分割.
-%   \item[\key{author}] \val{token list}: 设置作者姓名.
-%   中文姓名与姓名之间需以斜线 |/| 分割.
-%   \item[\key{PI}] \val{token list}: 设置导师姓名.
-%   中文姓名与姓名之间需以斜线 |/| 分割.
+%   \item[\key{title, subject, author, PI}] \val{text}:
+%   设置标题, 所属专业, 作者姓名, 导师姓名,
+%   中英文版本之间需以斜线 |/| 分割.
 %   \item[\key{master}] \val \TFF: 切换至硕士学位论文格式.
-%   \item[\key{bibsource}] \val{string}: 设置参考文献源.
+%   \item[\key{bibsource}] \val{string}: 设置参考文献文件源.
 % \end{keyval}
 % \end{function}
 %
@@ -300,7 +301,7 @@ The Current Maintainer of this work is **Mingyu Xia**.
 % \end{function}
 %
 % \begin{function}{\printbibliography}
-%   输出参考文献. 若用户未在 \tn{westlakeset} 中指定 |bibsource| 键,
+%   输出参考文献. 若用户未在 \tn{westlakeset} 中指定 |bibsource|,
 %   则只会输出章节标题.
 % \end{function}
 %
@@ -421,9 +422,9 @@ The Current Maintainer of this work is **Mingyu Xia**.
 %   \item |kernel|: Inner functions for the |thesis| module.
 %   \item |params|: Storing the constant variables.
 %   \item |thesis|: Formats of Westlake University dissertations.
-%   \item |beamer|: Westlake University Beamer Template.
-%   \item |poster|: Westlake University Poster Template.
-%   \item |usrdoc|: \hologo{WESTLAKEthesis} Documentation.
+%   \item |beamer|: Westlake University \cls{beamer} template.
+%   \item |poster|: Westlake University \cls{poster} template.
+%   \item |usrdoc|: \hologo{WESTLAKEthesis} documentation.
 % \end{itemize}
 % \begin{variable}{\g_@@_clsoption_mode_str, \g_@@_module_usage_clist}
 % Loading the |thesis| mode by default.
@@ -552,8 +553,8 @@ The Current Maintainer of this work is **Mingyu Xia**.
 % \begin{multicols}{2}
 % \begin{itemize}
 %   \item Paper size: |a4paper|,
-%   \item Font size: |-4| (small 4 hao),
-%   \item Line spread: |1.5|, and
+%   \item Font size: |-4| (small 4 h\`ao),
+%   \item Line spread: |1.5|,
 %   \item Font set: \href{https://ctan.org/pkg/lxgw-fonts}{|lxgw|}.
 % \end{itemize}
 % \end{multicols}
@@ -1617,6 +1618,9 @@ The Current Maintainer of this work is **Mingyu Xia**.
 % Suppress the warning.
 %    \begin{macrocode}
 \msg_redirect_module:nnn { l3doc } { warning } { none }
+\cs_set_eq:NN \__codedoc_patchxe_meta:n \__codedoc_meta:n
+\cs_set_protected:Npn \__codedoc_meta:n #1
+  { \__codedoc_patchxe_meta:n { \hbox:n {#1} } }
 \DeclareDocumentCommand \mail { m } { \href{mailto:#1}{\ttfamily #1} }
 \DeclareDocumentCommand \key { s m }
   {
@@ -1626,7 +1630,7 @@ The Current Maintainer of this work is **Mingyu Xia**.
         \seq_set_from_clist:Nn \l_tmpa_seq {#2}
         \seq_set_map:NNn \l_tmpb_seq \l_tmpa_seq
           { \exp_not:n { \textcolor{red}{\bfseries ##1} } }
-        \seq_use:Nn \l_tmpb_seq { ,~ } \:=\:
+        \seq_use:Nn \l_tmpb_seq { ,~ } ~ = ~
         \group_end:
       }
   }
