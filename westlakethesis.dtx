@@ -62,11 +62,9 @@ including Ph.D. thesis format, Beamer theme, and Poster template.
 Overview
 --------
 
-To load this template, write the line
+To load this class, write the line
 
     \documentclass[<options>]{westlakethesis}
-
-to set the theme color and graphics.
 
 See `westlakethesis.pdf` for more. Happy TeXing!
 
@@ -110,7 +108,7 @@ The Current Maintainer of this work is **Mingyu Xia**.
 %</internal>
 %
 %<*class|depend|kernel|params|thesis|beamer|poster|usrdoc>
-%<+!driver>\GetIdInfo $Id: westlakethesis.dtx v0.0.1 2026-05-30 myhsia<myhsia@outlook.com>$
+%<+!driver>\GetIdInfo $Id: westlakethesis.dtx v0.0.1 2026-06-18 myhsia<myhsia@outlook.com>$
 % ^^A «Westlake University»  «西湖大学»  高起点 小而精 研究型
 % ^^A High Starting Point, Small and Elite, Research-oriented
 %<class>  {LaTeX Template Bundle for Westlake University (WESTLAKE)}
@@ -133,6 +131,7 @@ The Current Maintainer of this work is **Mingyu Xia**.
 %<class>\edef \WUFileDate        {\ExplFileDate}
 %<class>\edef \WUFileVersion     {\ExplFileVersion}
 %<class>\edef \WUFileDescription {\ExplFileDescription}
+%<class>\tl_greplace_all:Nnn \WUFileDate { / } { - }
 %</class|depend|kernel|params|thesis|beamer|poster|usrdoc>
 %<*driver>
 \PassOptionsToPackage{quiet}{xeCJK}
@@ -166,7 +165,7 @@ The Current Maintainer of this work is **Mingyu Xia**.
 %     \url{https://ctan.org/pkg/westlakethesis},\
 %     \url{https://github.com/myhsia/westlakethesis}^^A
 %   }\\
-%   Westlake University Dissertation \LaTeX\ Template
+%   Westlake University Dissertation \LaTeX\ Template^^A
 % }
 % \author{Mingyu Xia\thanks{\mail{xiamingyu@westlake.edu.cn}}}
 % \date{Released \WUFileDate\quad \texttt{\WUFileVersion}}
@@ -253,7 +252,7 @@ The Current Maintainer of this work is **Mingyu Xia**.
 %     \url{https://ctan.org/pkg/westlakethesis},\
 %     \url{https://github.com/myhsia/westlakethesis}^^A
 %   }\\
-%   西湖大学学位论文 \LaTeX\ 模板
+%   西湖大学学位论文 \LaTeX\ 模板^^A
 % }
 % \author{夏明宇\thanks{\mail{xiamingyu@westlake.edu.cn}}}
 % \date{发行于 \WUFileDate\quad \texttt{\WUFileVersion}}
@@ -371,12 +370,21 @@ The Current Maintainer of this work is **Mingyu Xia**.
 % \end{macro}
 % New message: |not found module|, will be used in \cs{@@_load_module:n}.
 %    \begin{macrocode}
-\@@_msg_new:nn { not found module }
+\@@_msg_new:nn { not ~ found ~ module }
   { The ~ WESTLAKEthesis ~ module ~ `#1' ~ not ~ found. }
+%    \end{macrocode}
+% New message: |not recommended fontset|, will be used in the |thesis| mode.
+%    \begin{macrocode}
+\@@_msg_new:nn { not ~ recommended ~ fontset }
+  {
+    The ~ fontset ~ `#1' ~ is ~ not ~ recommended, ~ using ~ `windows' ~
+    fontset ~ to ~ achieve ~ a ~ maximum ~ compliance ~ of ~ the ~ official ~
+    requirement.
+  }
 %    \end{macrocode}
 % New message: |unknown mode| for global option |mode| key.
 %    \begin{macrocode}
-\@@_msg_new:nn { unknown mode }
+\@@_msg_new:nn { unknown ~ mode }
   { Couldn't ~ load ~ the ~ `#1' ~ mode ~ of ~ WESTLAKEthesis. }
 %    \end{macrocode}
 % \begin{macro}{\@@_unknown_option:n}
@@ -409,7 +417,7 @@ The Current Maintainer of this work is **Mingyu Xia**.
     \clist_map_inline:Nn #1
       {
         \file_if_exist_input:nF { wu-##1.code.tex }
-          { \@@_msg_error:nn { not found module } { ##1 } }
+          { \@@_msg_error:nn { not ~ found ~ module } { ##1 } }
       }
   }
 %    \end{macrocode}
@@ -563,11 +571,9 @@ The Current Maintainer of this work is **Mingyu Xia**.
   {
     { thesis }
     {
-      \clist_gput_right:Nn \g_@@_base_cls_opt_clist
-        { a4paper, zihao = -4, fontset = lxgw }
+      \clist_gput_right:Nn \g_@@_base_cls_opt_clist { a4paper, zihao = -4 }
       \exp_args:NNV \LoadClass [ \g_@@_base_cls_opt_clist ] { ctexrep }
-      \RequirePackage [ UseMSWordMultipleLineSpacing,
-                        MSWordLineSpacingMultiple = 1.5 ] { zhlineskip }
+      \RequirePackage [ bodytextleadingratio = 1.5 ] { zhlineskip }
       \RequirePackage { geometry, lmodern, newtxtext }
       \RequirePackage [ titles ] { tocloft }
       \bool_lazy_or:nnT { \sys_if_engine_pdftex_p:      }
@@ -912,6 +918,14 @@ The Current Maintainer of this work is **Mingyu Xia**.
 % Start the optionlist |thesis| for \pkg{l3docstrip}.
 %    \begin{macrocode}
 %<*thesis>
+%    \end{macrocode}
+% Check if current fontset is the officially recommended one.
+%    \begin{macrocode}
+\tl_if_eq:nVF { windows } \g__ctex_fontset_tl
+  {
+    \exp_args:Nno \@@_msg_warning:nn
+      { not ~ recommended ~ fontset } { \g__ctex_fontset_tl }
+  }
 %    \end{macrocode}
 % Configure the geometry.
 %    \begin{macrocode}
@@ -1619,9 +1633,9 @@ The Current Maintainer of this work is **Mingyu Xia**.
   { \ttfamily }
 %    \end{macrocode}
 %    \begin{macrocode}
-\cs_set_eq:NN \__codedoc_patchxe_meta:n \__codedoc_meta:n
-\cs_set_protected:Npn \__codedoc_meta:n #1
-  { \__codedoc_patchxe_meta:n { \hbox:n {#1} } }
+\cs_set_eq:NN \__codedoc_meta_patch:n \__codedoc_meta_original:n
+\cs_set_protected:Npn \__codedoc_meta_original:n #1
+  { \__codedoc_meta_patch:n { \hbox:n {#1} } }
 \DeclareDocumentCommand \mail { m } { \href{mailto:#1}{\ttfamily #1} }
 \DeclareDocumentCommand \key { s O { \ttfamily } m }
   {
@@ -1654,7 +1668,6 @@ The Current Maintainer of this work is **Mingyu Xia**.
   \color_select:n { Exploration Blue } false}}}}
 \newlist{keyval}{itemize}{10}
 \setlist[keyval]{leftmargin = 0pt, labelsep = 0pt}
-\tl_greplace_all:Nnn \WUFileDate { / } { - }
 %    \end{macrocode}
 % End the optionlist |usrdoc| for \pkg{l3docstrip}.
 %    \begin{macrocode}

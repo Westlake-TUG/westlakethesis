@@ -11,7 +11,7 @@
 
 module              = "westlakethesis"
 version             = "v0.0.1"
-date                = "2026-05-30"
+date                = "2026-06-18"
 maintainer          = "Mingyu Xia"
 uploader            = "Mingyu Xia"
 maintainid          = "myhsia"
@@ -34,6 +34,9 @@ textfiles           = {"README.md", "LICENSE", "*.lua"}
 typesetdemofiles    = {module .. "-*-demo.tex"}
 typesetexe          = "latexmk -pdfxe -xelatex=xelatex-dev"
 typesetruns         = 1
+specialtypesetting  = specialtypesetting or {}
+specialtypesetting["westlakethesis-pre-demo.tex"]
+                    = {cmd = "latexmk -pdf -pdflatex=pdflatex-dev"}
 uploadconfig  = {
   note              = "",
   announcement_file = "announcement.md",
