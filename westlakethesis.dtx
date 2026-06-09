@@ -77,16 +77,18 @@ The issue tracker for `westlakethesis` is currently located
 Build status
 ------------
 
-This project uses [GitHub Actions](https://github.com/features/actions)
-as a hosted continuous integration service. For each commit, the build status
-is tested using the current release of TeX Live.
+This project uses [GitHub Actions](https://github.com/features/actions) as a
+hosted continuous integration service. For each commit, the build status is
+tested using the current release of TeX Live.
 
-_Current build status:_ ![build status](https://github.com/myhsia/westlakethesis/actions/workflows/main.yaml/badge.svg?branch=main)
+_Current build status:_
+![build status](https://github.com/myhsia/westlakethesis/actions/workflows/main.yaml/badge.svg?branch=main)
 
 Copyright and License
 ---------------------
 
-Copyright (C) 2026 by Mingyu Xia \<xiamingyu@westlake.edu.cn\>
+Copyright (C) 2026 by Mingyu Xia
+[`<xiamingyu@westlake.edu.cn>`](mailto:xiamingyu@westlake.edu.cn)
 
 This work may be distributed and/or modified under the conditions
 of the LaTeX Project Public License (LPPL), either version 1.3c of
@@ -108,7 +110,7 @@ The Current Maintainer of this work is **Mingyu Xia**.
 %</internal>
 %
 %<*class|depend|kernel|params|thesis|beamer|poster|usrdoc>
-%<+!driver>\GetIdInfo $Id: westlakethesis.dtx v0.0.1 2026-06-18 myhsia<myhsia@outlook.com>$
+%<+!driver>\GetIdInfo $Id: westlakethesis.dtx v0.0.1 2026-06-10 myhsia<myhsia@outlook.com>$
 % ^^A «Westlake University»  «西湖大学»  高起点 小而精 研究型
 % ^^A High Starting Point, Small and Elite, Research-oriented
 %<class>  {LaTeX Template Bundle for Westlake University (WESTLAKE)}
@@ -174,6 +176,15 @@ The Current Maintainer of this work is **Mingyu Xia**.
 % \end{abstract}
 % \clearpage
 %
+% \section{Loading the template}
+%
+% Write down the line
+% \begin{quote}
+%   \cs{documentclass}"[mode = (thesis|beamer|poster)]{westlakethesis}"
+% \end{quote}
+% to use the interfaces provided by the corresponding \keys{mode} in this
+% template.
+%
 % \section{User's Interfaces}
 %
 % \begin{function}{\westlakeset}
@@ -183,8 +194,8 @@ The Current Maintainer of this work is **Mingyu Xia**.
 % Configure the information of the thesis, and shoulde be used only within the
 % preamble. Its mandatory argument accepts the following key-values:
 % \begin{keyval}
-%   \item[\key{id}] \val{text}: Configure the student ID.
-%   \item[\key{school}] \val{key}: Configure the school,
+%   \item[\keys{id}] \meta{text}: Configure the student ID.
+%   \item[\keys{school}] \meta{key}: Configure the school,
 %   only the abbreviation is accepted. The template can map it to the full name
 %   automatically then output on the bilingual covers.
 %   \begin{multicols}{2}\small
@@ -195,11 +206,11 @@ The Current Maintainer of this work is **Mingyu Xia**.
 %     \item [|medicine|, |med|]: School of Medicine
 %   \end{description}
 %   \end{multicols}
-%   \item[\key{title, subject, author, PI}] \val{text}:
+%   \item[\keys{title, subject, author, PI}] \meta{text}:
 %   Configure the title, subject, author, supervisor,
 %   with the bilingual separated with a slash |/|.
-%   \item[\key{master}] \val \TFF: Switch the format to Master.
-%   \item[\key{bibsource}] \val{string}: Configure the source of
+%   \item[\keys{master}] \meta \TFF: Switch the format to Master.
+%   \item[\keys{bibsource}] \meta{string}: Configure the source of
 %   the bibliography.
 % \end{keyval}
 % \end{function}
@@ -217,7 +228,7 @@ The Current Maintainer of this work is **Mingyu Xia**.
 %
 % \begin{function}{\keywords}
 %   \begin{syntax}
-%     \tn{keywords} \marg{comma-separated list}.
+%     \tn{keywords} \marg{comma list}.
 %   \end{syntax}
 %   Inputs the keywords, and should not outside the \env{abstract} environment.
 % \end{function}
@@ -229,7 +240,7 @@ The Current Maintainer of this work is **Mingyu Xia**.
 %
 % \begin{function}{\commitment}
 %   \begin{syntax}
-%   \tn{commitment} \oarg{comma-separated list}
+%   \tn{commitment} \oarg{comma list}
 %   \end{syntax}
 %   This command is used to generate the commitment page.
 %   It accepts one optional argument to include the signatures and dates, the
@@ -261,6 +272,15 @@ The Current Maintainer of this work is **Mingyu Xia**.
 % \end{abstract}
 % \clearpage
 %
+% \section{载入此模板}
+%
+% 只需写下
+% \begin{quote}
+%   \cs{documentclass}"[mode = (thesis|beamer|poster)]{westlakethesis}"
+% \end{quote}
+% 即可使用此模板中对应 \keys{mode} (模式)
+% 中提供的接口.
+%
 % \section{用户接口}
 %
 % \begin{function}{\westlakeset}
@@ -270,8 +290,8 @@ The Current Maintainer of this work is **Mingyu Xia**.
 % 设置论文信息, 仅限在导言区使用.
 % 其强制参数接受如下键值对:
 % \begin{keyval}
-%   \item[\key{id}] \val{text}: 设置学号信息.
-%   \item[\key{school}] \val{key}: 设置所在学院,
+%   \item[\keys{id}] \meta{text}: 设置学号信息.
+%   \item[\keys{school}] \meta{key}: 设置所在学院,
 %   仅接受学院简称. 模板会自动将简称映射到全称并输出在对应的中英文封面上.
 %   \begin{multicols}{2}
 %   \begin{description}
@@ -281,11 +301,11 @@ The Current Maintainer of this work is **Mingyu Xia**.
 %     \item [|medicine|, |med|]: 医学院
 %   \end{description}
 %   \end{multicols}
-%   \item[\key{title, subject, author, PI}] \val{text}:
+%   \item[\keys{title, subject, author, PI}] \meta{text}:
 %   设置标题, 所属专业, 作者姓名, 导师姓名,
-%   中英文版本之间需以斜线 |/| 分割.
-%   \item[\key{master}] \val \TFF: 切换至硕士学位论文格式.
-%   \item[\key{bibsource}] \val{string}: 设置参考文献文件源.
+%   中英文版本之间以斜线 |/| 分割.
+%   \item[\keys{master}] \meta \TFF: 切换至硕士学位论文格式.
+%   \item[\keys{bibsource}] \meta{string}: 设置参考文献文件源.
 % \end{keyval}
 % \end{function}
 %
@@ -309,7 +329,7 @@ The Current Maintainer of this work is **Mingyu Xia**.
 %
 % \begin{function}{\printbibliography}
 %   输出参考文献. 若用户未在 \tn{westlakeset} 中指定 |bibsource|,
-%   则只会输出章节标题.
+%   则只输出章节标题.
 % \end{function}
 %
 % \begin{function}{\commitment}
@@ -334,7 +354,7 @@ The Current Maintainer of this work is **Mingyu Xia**.
 % \clearpage \appendix
 %
 % \begin{implementation}
-% \section{The source code}
+% \section{The Source Code}
 % Using |wu| as the namespace.
 %    \begin{macrocode}
 %<@@=wu>
@@ -364,7 +384,7 @@ The Current Maintainer of this work is **Mingyu Xia**.
 \clist_map_inline:nn { new, error, warning, info }
   {
     \cs_new_protected:cpn { @@_msg_#1:nn }
-      { \cs:w msg_#1:nnn \cs_end: { WESTLAKEthesis } }
+      { \use:c { msg_#1:nnn } { WESTLAKEthesis } }
   }
 %    \end{macrocode}
 % \end{macro}
@@ -498,6 +518,7 @@ The Current Maintainer of this work is **Mingyu Xia**.
 %   {
 %     \l_@@_set_title_tl,
 %     \l_@@_set_author_tl,
+%     \l_@@_set_date_tl,
 %     \l_@@_set_bib_str,
 %     \l_@@_set_subject_tl,
 %     \l_@@_set_school_tl,
@@ -544,6 +565,14 @@ The Current Maintainer of this work is **Mingyu Xia**.
 %<beamer>    \date   { \l_@@_set_date_tl    }
 %<!usrdoc>    \str_if_empty:NF \l_@@_set_bib_str
 %<!usrdoc>      { \bool_gset_true:N \l_@@_load_bib_bool }
+  }
+%    \end{macrocode}
+% Configure the metadata of the document via \pkg{hyperref}.
+%    \begin{macrocode}
+\hypersetup
+  {
+    hidelinks,
+%<usrdoc>    colorlinks,
   }
 %    \end{macrocode}
 %    \begin{macrocode}
@@ -612,10 +641,6 @@ The Current Maintainer of this work is **Mingyu Xia**.
     {./figs/} {./pics/} {./figures/} {./pictures/}
   }
 %    \end{macrocode}
-% Configure the metadata of the document via \pkg{hyperref}.
-%    \begin{macrocode}
-\hypersetup { hidelinks }
-%    \end{macrocode}
 % \hypertarget{bool:gbt7714_load}{Determine whether to load the \pkg{gbt7714}
 %   package according to \cs{l_@@_load_bib_bool}}, which has been set via
 % \tn{westlakeset} \hyperlink{bool:gbt7714_set}{here}.
@@ -653,7 +678,7 @@ The Current Maintainer of this work is **Mingyu Xia**.
         \tl_clear_new:c { #1_a }
         \tl_clear_new:c { #1_b }
         \seq_clear:N \l_@@_set_tmpa_seq
-        \seq_set_split:Nne \l_@@_set_tmpa_seq { / } { \cs:w #1 \cs_end: }
+        \seq_set_split:Nne \l_@@_set_tmpa_seq { / } { \use:c {#1} }
         \seq_get_left:Nc  \l_@@_set_tmpa_seq { #1_a }
         \seq_get_right:Nc \l_@@_set_tmpa_seq { #1_b }
       }
@@ -689,7 +714,7 @@ The Current Maintainer of this work is **Mingyu Xia**.
   {
     \mode_leave_vertical:
     \dim_set:Nn \l_tmpa_dim {#1}
-    \box_gset_eq_drop:NN 1\voidb@x
+    \box_gset_eq_drop:NN 1 \voidb@x
     \group_begin:
     \vbox_set:Nn 0
       {
@@ -737,8 +762,8 @@ The Current Maintainer of this work is **Mingyu Xia**.
     \@@_kernel_bilingual:nnn {#1}
       {
         \fontsize
-        { \dim_to_decimal:n {  #2 bp          } }
-        { \dim_to_decimal:n { (#2 bp) * 6 / 5 } } \selectfont
+          { \dim_to_decimal:n {  #2 bp          } }
+          { \dim_to_decimal:n { (#2 bp) * 6 / 5 } } \selectfont
       } { \ctex_zihao:n {#2} }
   }
 %    \end{macrocode}
@@ -941,7 +966,7 @@ The Current Maintainer of this work is **Mingyu Xia**.
     \@@_maketitle_en:
   }
 %    \end{macrocode}
-% Auxiliary commands of \tn{maketitle}.
+% Auxiliary commands of the \tn{maketitle} macro.
 %    \begin{macrocode}
 \cs_new_protected:Nn \@@_maketitle_cn:
   {
@@ -1623,51 +1648,10 @@ The Current Maintainer of this work is **Mingyu Xia**.
   \draw_end:
 }
 %    \end{macrocode}
-% Suppress the warning.
+% Load the \pkg{docext} package.
 %    \begin{macrocode}
-\msg_redirect_module:nnn { l3doc } { warning } { none }
-%    \end{macrocode}
-% Patch the font of the \env{macrocode} environment.
-%    \begin{macrocode}
-\hook_gput_code:nnn { cmd / macro@font / after } { . }
-  { \ttfamily }
-%    \end{macrocode}
-%    \begin{macrocode}
-\cs_set_eq:NN \__codedoc_meta_patch:n \__codedoc_meta_original:n
-\cs_set_protected:Npn \__codedoc_meta_original:n #1
-  { \__codedoc_meta_patch:n { \hbox:n {#1} } }
+\RequirePackage [ color = Exploration Blue ] { docext }
 \DeclareDocumentCommand \mail { m } { \href{mailto:#1}{\ttfamily #1} }
-\DeclareDocumentCommand \key { s O { \ttfamily } m }
-  {
-    \IfBooleanTF {#1}
-      {
-        \color_group_begin:
-        \color_select:n { Exploration Blue } \bfseries #2 #3
-        \color_group_end:
-      }
-      {
-        \group_begin: #2
-        \seq_set_from_clist:Nn \l_tmpa_seq {#3}
-        \seq_set_map:NNn \l_tmpb_seq \l_tmpa_seq
-          {
-            \exp_not:n
-              {
-                \color_group_begin:
-                \color_select:n { Exploration Blue } \bfseries #2 ##1
-                \color_group_end:
-              }
-          }
-        \seq_use:Nn \l_tmpb_seq { ,~ } ~ = ~
-        \group_end:
-      }
-  }
-\DeclareCommandCopy \val \meta
-\def \TTF {\textup{\underline{\textbf{
-  \color_select:n { Exploration Blue } true}}\textbar}false}
-\def \TFF {true\textup{\textbar \underline{\textbf{
-  \color_select:n { Exploration Blue } false}}}}
-\newlist{keyval}{itemize}{10}
-\setlist[keyval]{leftmargin = 0pt, labelsep = 0pt}
 %    \end{macrocode}
 % End the optionlist |usrdoc| for \pkg{l3docstrip}.
 %    \begin{macrocode}
