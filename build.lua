@@ -7,14 +7,14 @@
 --]==========================================================================]--
 module              = "westlakethesis"
 version             = "v0.0.1"
-date                = "2026-06-10"
+date                = "2026-06-14"
 maintainer          = "Mingyu Xia"
 uploader            = "Mingyu Xia"
 maintainid          = "myhsia"
 email               = "myhsia@outlook.com"
 repository          = "https://github.com/" .. maintainid .. "/" .. module
 summary             = "LaTeX bundle for Westlake University dissertations."
-description         = "The `WESTLAKEthesis` is a LaTeX bundle for Westlake University dissertations, including Ph.D. thesis and Beamer theme."
+description         = "The `WestlakeThesis` is a LaTeX bundle for Westlake University dissertations, including Ph.D. thesis and Beamer theme."
 
 
 --[==========================================================================[--
@@ -50,7 +50,7 @@ uploadconfig  = {
   support           = repository .. "/issues",
   repository        = repository,
   development       = "https://github.com/" .. maintainid,
-  update            = true
+  update            = false
 }
 function update_tag(file, content, tagname, tagdate)
   tagname = version
