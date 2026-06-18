@@ -23,11 +23,10 @@ jobs:
         id: test-thesis
         run: l3build check --dev
       - name: Get short commit SHA
-        if: ${{ !cancelled() && (steps.test-docext.outcome == 'failure') }}
-        run: |
-          echo "SHA_SHORT=$(git rev-parse --short=7 HEAD)" >> $GITHUB_ENV
+        if: ${{ !cancelled() && (steps.test-thesis.outcome == 'failure') }}
+        run: echo "SHA_SHORT=$(git rev-parse --short HEAD)" >> $GITHUB_ENV
       - name: Upload test diffs
-        if: ${{ !cancelled() && (steps.test-docext.outcome == 'failure') }}
+        if: ${{ !cancelled() && (steps.test-thesis.outcome == 'failure') }}
         uses: actions/upload-artifact@v7
         with:
           name: thesis-diff-${{ env.SHA_SHORT }}-${{ runner.os }}
