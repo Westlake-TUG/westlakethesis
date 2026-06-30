@@ -102,15 +102,11 @@ xpatch
 xstring
 ###
 newtx
-### Required by `zhlineskip`
-##### Required by `xint`
-poormanlog
-#####
-xint
-mathtools
-###
 tex-gyre
 tocloft
+### Required by `zhlineskip`
+mathtools
+###
 zhlineskip
 zhlipsum
 #
