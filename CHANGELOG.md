@@ -1,18 +1,18 @@
-## [westlakethesis-v0.2.0](https://github.com/Westlake-TUG/westlakethesis/releases/tag/2026-12-10)
+## [westlakethesis-v0.2.0](https://github.com/westlaketug/westlakethesis/releases/tag/2026-12-10)
 
 - Keep the key values verbatim in `\westlakeset`.
 - Generate `CHANGELOG.md` from the `\changes` entries with `docext-extract-changes.lua`.
 
-## [westlakethesis-v0.1.0](https://github.com/Westlake-TUG/westlakethesis/releases/tag/2026-06-30)
+## [westlakethesis-v0.1.0](https://github.com/westlaketug/westlakethesis/releases/tag/2026-06-30)
 
 - Load the class modules from the class options.
 - Configure the bibliography for `beamer` and the poster; add the poster template.
 
-## [westlakethesis-v0.0.2](https://github.com/Westlake-TUG/westlakethesis/releases/tag/2026-06-18)
+## [westlakethesis-v0.0.2](https://github.com/westlaketug/westlakethesis/releases/tag/2026-06-18)
 
 - Configure `gbt7714` for the thesis, `beamer` and poster bibliographies; under `beamer`, disable the DOI, URL and entry type and use `bibpunct = half`.
 
-## [westlakethesis-v0.0.1](https://github.com/Westlake-TUG/westlakethesis/releases/tag/2026-06-14)
+## [westlakethesis-v0.0.1](https://github.com/westlaketug/westlakethesis/releases/tag/2026-06-14)
 
 - Provide the `westlakethesis` class with a Chinese and English cover and the thesis body; the body is parsed from the slash-separated fields.
 - Split the runtime into `wu-depend.code.tex`, `wu-kernel.code.tex`, `wu-params.code.tex`, `wu-thesis.code.tex`, `wu-beamer.code.tex`, `wu-poster.code.tex` and `wu-usrdoc.code.tex`.

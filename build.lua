@@ -12,7 +12,7 @@ maintainer          = "Mingyu Xia"
 uploader            = "Mingyu Xia"
 maintainid          = "myhsia"
 email               = "myhsia@outlook.com"
-repository          = "https://github.com/Westlake-TUG/" .. module
+repository          = "https://github.com/westlaketug/" .. module
 summary             = "LaTeX bundle for Westlake University dissertations."
 description         = "The `WestlakeThesis` is a LaTeX bundle for Westlake University dissertations, including Ph.D. thesis and Beamer theme."
 
@@ -92,7 +92,7 @@ end
 --[==========================================================================[--
     CHANGELOG: Regenerated from the dtx `\changes` entries
 --]==========================================================================]--
-changelog_repo = "Westlake-TUG/westlakethesis"
+changelog_repo = "westlaketug/westlakethesis"
 
 local changelog_tags = {
   ["v0.0.1"] = "2026-06-14",

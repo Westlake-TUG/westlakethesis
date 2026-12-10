@@ -83,6 +83,9 @@ beamer
 beamerposter
 beamertheme-tcolorbox
 caption
+### Required by `beamerposter`
+fp
+type1cm
 ###
 pgf
 ragged2e
