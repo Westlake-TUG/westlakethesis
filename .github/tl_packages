@@ -1,34 +1,24 @@
-# Shell
 l3build
 latex-bin
 latexmk
 makeindex
 pdftex
 xetex
-#
-# DEV
 latex-bin-dev
 latex-base-dev
 latex-amsmath-dev
 latex-firstaid-dev
 latex-graphics-dev
-l3backend-dev
 l3kernel-dev
 latex-lab-dev
 latex-tools-dev
 xelatex-dev
-#
-# l3doc
 l3kernel
-## Base
 latex
-## Required
 graphics
 tools
 psnfss
-## Generic
 hologo
-## Contrib
 alphalph
 amsmath
 amsfonts
@@ -48,19 +38,13 @@ mfware
 oberdiek
 underscore
 xcolor
-#
-# Engines
-## pdfTeX
 cjk
 cjkpunct
 zhmetrics
-## XeTeX
 xecjk
 fontspec
 l3packages
-## upTeX
 zhmetrics-uptex
-## LuaTeX
 luatexja
 adobemapping
 luaotfload
@@ -75,45 +59,31 @@ ltxcmds
 pdftexcmds
 xkeyval
 chinese-jfm
-#
-# Required
 anyfontsize
-### Required by `beamertheme-westlake`
 beamer
 pgf
 ragged2e
-###
 beamertheme-westlake
 bibtex8
 docext
 gbt7714
-### Required by `geometry`
 epstopdf-pkg
 ifoddpage
-###
 geometry
 l3experimental
 lipsum
 lxgw-fonts
 microtype
-### Required by `newtx`
 carlisle
 xpatch
 xstring
-###
 newtx
 tex-gyre
 tocloft
-### Required by `zhlineskip`
 mathtools
-###
 zhlineskip
 zhlipsum
-#
-# Preamble
 libertine
 mwe
-### Required by `pdfpages`
 pdflscape
-###
 pdfpages
