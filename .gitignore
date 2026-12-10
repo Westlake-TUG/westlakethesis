@@ -3,6 +3,7 @@
 # Unnecessary Paths
 /source
 /build
+/resources
 *.pdf
 *.zip
 # LaTeX Auxiliary Files
@@ -15,8 +16,12 @@
 *.hd
 *.glo
 *.log
+*.nav
+*.snm
 *.synctex.gz
 *.synctex(busy)
+*.toc
+*.vrb
 
 # Downloaded changelog extractor
 scripts/docext-extract-changes.lua
