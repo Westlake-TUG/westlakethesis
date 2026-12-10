@@ -32,6 +32,8 @@ typesetruns         = 1
 specialtypesetting  = specialtypesetting or {}
 specialtypesetting["westlakethesis-pre-demo.tex"]
                     = {cmd = "latexmk -pdf -pdflatex=pdflatex-dev"}
+specialtypesetting["westlakethesis-poster-demo.tex"]
+                    = {cmd = "latexmk -pdflua"}
 uploadconfig  = {
   note              = "",
   pkg               = module,

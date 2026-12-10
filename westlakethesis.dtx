@@ -295,6 +295,8 @@ The Current Maintainer of this work is **Mingyu Xia**.
 %   \item [\keys{title, subject, author, PI}] \val{text}:
 %   Configure the title, subject, author, supervisor,
 %   with the bilingual separated with a slash |/|.
+%   \item [\keys{date}]                       \val{text}:
+%   Configure the date; the |poster| mode prints it after the |subject|.
 %   \item [\keys{master}]                     \val \TFF:
 %   Switch the format to Master.
 %   \item [\keys{bibsource}]                  \val{string}:
@@ -341,6 +343,34 @@ The Current Maintainer of this work is **Mingyu Xia**.
 %   \end{quote}
 % \end{function}
 %
+% \section{The \cls{poster} Mode}
+%
+% Write
+% \begin{quote}
+%   \cs{documentclass}"[mode = poster]{westlakethesis}"
+% \end{quote}
+% and load \pkg{beamerposter} in the preamble to set the size of the poster,
+% then give the information with \cs{westlakeset}.  The |poster| mode uses the
+% \pkg{beamertheme-westlake} theme with the |poster| option, and fixes its
+% colour and its right logo, so that a Westlake poster needs no option of the
+% theme.
+% \begin{keyval}
+%   \item [\keys{title, author, subject}] \val{text}:
+%   Configure the long version before the slash and the short one after it;
+%   the short one is printed in the footline.
+%   \item [\keys{leftlogo, rightlogo}] \val{file}:
+%   Configure the two logos of the title page.  The right one defaults to the
+%   Westlake badge; the left one, the mark of the congress or the society, is
+%   given by the author, and a logo that is not given gives its space to the
+%   title.
+%   \item [\keys{date}] \val{text}:
+%   Configure the date, printed after the subject in the footline.
+% \end{keyval}
+% The authors are marked with \cs{affil}\marg{affiliation}, whose numbers follow
+% the order of the first appearance, and the corresponding author with
+% \cs{corresponding}\marg{e-mail}; the list is printed under the author line of
+% the title page.
+%
 % \end{documentation}
 %
 % \clearpage
@@ -381,6 +411,8 @@ The Current Maintainer of this work is **Mingyu Xia**.
 %   \item [\keys{title, subject, author, PI}] \val{text}:
 %   设置标题, 所属专业, 作者姓名, 导师姓名,
 %   中英文版本之间以斜线 |/| 分割.
+%   \item [\keys{date}]                       \val{text}:
+%   设置日期; |poster| 模式将其印在 |subject| 之后.
 %   \item [\keys{master}]                     \val \TFF:
 %   切换至硕士学位论文格式.
 %   \item [\keys{bibsource}]                  \val{string}:
@@ -426,6 +458,29 @@ The Current Maintainer of this work is **Mingyu Xia**.
 %   |              example-image-b, July 2025 ]|
 %   \end{quote}
 % \end{function}
+%
+% \section{\cls{poster} 模式}
+%
+% 写下
+% \begin{quote}
+%   \cs{documentclass}"[mode = poster]{westlakethesis}"
+% \end{quote}
+% 并在导言区载入 \pkg{beamerposter} 以设置海报尺寸,
+% 然后用 \cs{westlakeset} 填写信息.
+% |poster| 模式使用 \pkg{beamertheme-westlake} 主题的 |poster| 选项,
+% 并固定其颜色与右侧标志, 因此西湖大学的海报无需设置主题选项.
+% \begin{keyval}
+%   \item [\keys{title, author, subject}] \val{text}:
+%   斜线前为长版本, 斜线后为短版本, 短版本用于页脚.
+%   \item [\keys{leftlogo, rightlogo}] \val{file}:
+%   设置标题页的两个标志. 右侧默认为西湖大学校徽;
+%   左侧为会议或学会标志, 由作者提供, 未提供时其空间让给标题.
+%   \item [\keys{date}] \val{text}:
+%   设置日期, 印在页脚的单位之后.
+% \end{keyval}
+% 作者用 \cs{affil}\marg{单位} 标记, 编号按首次出现的顺序;
+% 通讯作者用 \cs{corresponding}\marg{邮箱} 标记.
+% 单位列表印在标题页的作者行下方.
 %
 % \end{documentation}
 %
@@ -485,6 +540,24 @@ The Current Maintainer of this work is **Mingyu Xia**.
 %    \begin{macrocode}
 \@@_msg_new:nn { unknown ~ mode }
   { Couldn't ~ load ~ the ~ `#1' ~ mode ~ of ~ WestlakeThesis. }
+%    \end{macrocode}
+% New message: |not found poster theme|, raised when the \pkg{poster} keys of
+% \cs{westlakeset} cannot reach the theme.
+%    \begin{macrocode}
+\@@_msg_new:nn { not ~ found ~ poster ~ theme }
+  {
+    The ~ `beamerthemewestlake' ~ package ~ is ~ not ~ installed, ~ so ~ the ~
+    poster ~ logos ~ cannot ~ be ~ configured.
+  }
+%    \end{macrocode}
+% New message: |old poster theme|, raised when the installed theme predates the
+% |poster| option, which it would otherwise ignore in silence.
+%    \begin{macrocode}
+\@@_msg_new:nn { old ~ poster ~ theme }
+  {
+    The ~ installed ~ `beamerthemewestlake' ~ does ~ not ~ provide ~ the ~
+    `poster' ~ option; ~ version ~ v0.3A ~ or ~ later ~ is ~ required.
+  }
 %    \end{macrocode}
 % \begin{macro}{\@@_unknown_option:n}
 % Function for passing unknown options to the basic class.
@@ -611,6 +684,9 @@ The Current Maintainer of this work is **Mingyu Xia**.
 %     \l_@@_set_master_bool,
 %   }
 % Key–value definitions for different modes. Using the namespace for filtering.
+% The poster also accepts the two logos of its title page, which are handed to
+% the theme; they are optional, and a missing logo gives its space to the
+% title.
 %    \begin{macrocode}
 %<*thesis|beamer|poster|usrdoc>
 %    \end{macrocode}
@@ -631,6 +707,8 @@ The Current Maintainer of this work is **Mingyu Xia**.
 %<thesis>    master    .bool_set:N = \l_@@_set_master_bool,
 %<thesis>      master  .initial:n  = false,
 %<thesis>      master  .default:n  = true,
+%<poster>    leftlogo  .code:n     = \@@_poster_setlogo:nn { left } {#1},
+%<poster>    rightlogo .code:n     = \@@_poster_setlogo:nn { right } {#1},
   }
 %    \end{macrocode}
 % The auxiliary function of \cs{westlakeset} for different modes.
@@ -638,15 +716,26 @@ The Current Maintainer of this work is **Mingyu Xia**.
 % and |PI| after filling information, then decide
 % \hyperlink{bool:gbt7714_load}{whether to load the \pkg{gbt7714} package} by
 % \hypertarget{bool:gbt7714_set}{setting the boolean \cs{l_@@_load_bib_bool}}.
+% Under the |poster| mode the author list is joined with the word ``and'',
+% the date is the subject followed by the date, and the affiliation list
+% computed from \cs{affil} becomes the \cs{institute} of the theme.
 %    \begin{macrocode}
 \cs_new_protected:Npn \@@_westlakeset_aux:
   {
 %<thesis>    \clist_map_inline:nn { title, author, subject, school, PI }
 %<beamer|poster>    \clist_map_inline:nn { title, author, subject }
 %<!usrdoc>      { \@@_parse_slash_ab:c { l_@@_set_##1_tl } }
-%<beamer>    \title  [ \l_@@_set_title_tl_b  ] { \l_@@_set_title_tl_a  }
+%<beamer|poster>    \title  [ \l_@@_set_title_tl_b  ] { \l_@@_set_title_tl_a  }
 %<beamer>    \author [ \l_@@_set_author_tl_b ] { \l_@@_set_author_tl_a }
 %<beamer>    \date   { \l_@@_set_date_tl    }
+%<poster>    \@@_poster_author:
+%<poster>    \date
+%<poster>      {
+%<poster>        \l_@@_set_subject_tl
+%<poster>        \tl_if_empty:NF \l_@@_set_date_tl
+%<poster>          { \enspace \l_@@_set_date_tl }
+%<poster>      }
+%<poster>    \institute { \@@_affil_print: }
 %<!usrdoc>    \str_if_empty:NF \l_@@_set_bib_str
 %<!usrdoc>      { \bool_gset_true:N \l_@@_load_bib_bool }
   }
@@ -1372,13 +1461,192 @@ The Current Maintainer of this work is **Mingyu Xia**.
 %    \begin{macrocode}
 \RequirePackage [ mono = false ] { libertine }
 \RequirePackage { anyfontsize }
-\usetheme [ logobg = westlake-logo.pdf,    lbadge = westlake-badge-cn.pdf,
+\usetheme [ themeRGB={0, 70, 134},
+            logobg = westlake-logo.pdf,    lbadge = westlake-badge-cn.pdf,
             mainbg = westlake-paint-a.png, basebg = westlake-paint-b.png  ]
           { westlake }
 %    \end{macrocode}
 % End the optionlist |beamer| for \pkg{l3docstrip}.
 %    \begin{macrocode}
 %</beamer>
+%    \end{macrocode}
+% \subsection{\texttt{wu-poster.code.tex}}
+% Start the optionlist |poster| for \pkg{l3docstrip}.
+%    \begin{macrocode}
+%<*poster>
+%    \end{macrocode}
+% \begin{macro}{\@@_poster_setlogo:nn}
+% Hand one of the two logos of the poster title page to the theme, which owns
+% their layout.  The theme is the only place they are drawn, so a document
+% that configures them without the theme is an error worth reporting.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_poster_setlogo:nn #1#2
+  {
+    \cs_if_exist:cTF { poster#1logo }
+      { \use:c { poster#1logo } {#2} }
+      { \@@_msg_error:nn { not ~ found ~ poster ~ theme } { } }
+  }
+%    \end{macrocode}
+% \end{macro}
+% \begin{variable}{\l_@@_affil_first_bool, \l_@@_affil_int, \l_@@_affil_seq}
+% \begin{variable}
+%   {
+%     \g_@@_affil_corr_tl,
+%     \g_@@_affil_num_tl,
+%   }
+% \begin{variable}
+%   {
+%     \l_@@_affil_mark_box,
+%     \l_@@_affil_mark_dim,
+%     \l_@@_affil_mark_tmp_dim,
+%   }
+% The state of the affiliation list: the affiliations in order of appearance,
+% the number of the affiliation being marked, the mark of the corresponding
+% author, and the box and dimensions that align the marks of the list.
+%    \begin{macrocode}
+\seq_new:N   \l_@@_affil_seq
+\int_new:N   \l_@@_affil_int
+\tl_new:N    \g_@@_affil_num_tl
+\tl_new:N    \g_@@_affil_corr_tl
+\box_new:N   \l_@@_affil_mark_box
+\dim_new:N   \l_@@_affil_mark_dim
+\dim_new:N   \l_@@_affil_mark_tmp_dim
+\bool_new:N  \l_@@_affil_first_bool
+%    \end{macrocode}
+% \end{variable}
+% \end{variable}
+% \end{variable}
+% \begin{macro}{\affil}
+% \begin{macro}{\@@_affil_add:n}
+% Add an affiliation, numbered by its first appearance, and mark its number
+% after the author, separated by a comma unless it is the first mark.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_affil_add:n #1
+  {
+    \tl_clear:N \g_@@_affil_num_tl
+    \int_zero:N \l_@@_affil_int
+    \seq_map_inline:Nn \l_@@_affil_seq
+      {
+        \int_incr:N \l_@@_affil_int
+        \str_if_eq:eeT {##1} {#1}
+          { \tl_gset:Nx \g_@@_affil_num_tl { \int_use:N \l_@@_affil_int } }
+      }
+    \tl_if_empty:NT \g_@@_affil_num_tl
+      {
+        \seq_gput_right:Nn \l_@@_affil_seq {#1}
+        \tl_gset:Nx \g_@@_affil_num_tl { \seq_count:N \l_@@_affil_seq }
+      }
+  }
+\NewDocumentCommand \affil { m }
+  {
+    \@@_affil_add:n {#1}
+    \bool_if:NTF \l_@@_affil_first_bool
+      {
+        \textsuperscript { \, \g_@@_affil_num_tl }
+        \bool_set_false:N \l_@@_affil_first_bool
+      }
+      { \textsuperscript { ,\, \g_@@_affil_num_tl } }
+  }
+%    \end{macrocode}
+% \end{macro}
+% \end{macro}
+% \begin{macro}{\corresponding}
+% Mark the corresponding author and remember the address for the list.
+%    \begin{macrocode}
+\NewDocumentCommand \corresponding { m }
+  {
+    \bool_if:NTF \l_@@_affil_first_bool
+      { \textsuperscript {  \,\textasteriskcentered } }
+      { \textsuperscript { ,\,\textasteriskcentered } }
+    \bool_set_false:N \l_@@_affil_first_bool
+    \tl_gset:Nn \g_@@_affil_corr_tl
+      {
+        Corresponding ~ Author:
+        \nobreakspace \href{ mailto:#1 } { \ttfamily #1 }
+      }
+  }
+%    \end{macrocode}
+% \end{macro}
+% \begin{macro}{\@@_affil_reset:, \@@_affil_print:}
+% Reset the first mark before an author, and print the affiliation list with
+% the marks aligned on the widest one.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_affil_reset:
+  { \bool_set_true:N \l_@@_affil_first_bool }
+\cs_new_protected:Npn \@@_affil_print:
+  {
+    \dim_set:Nn \parindent { \c_zero_dim }
+    \hbox_set:Nn \l_@@_affil_mark_box { \textsuperscript { 8\, } }
+    \dim_set:Nn \l_@@_affil_mark_dim { \box_wd:N \l_@@_affil_mark_box }
+    \hbox_set:Nn \l_@@_affil_mark_box
+      { \textsuperscript { \textasteriskcentered\, } }
+    \dim_set:Nn \l_@@_affil_mark_tmp_dim { \box_wd:N \l_@@_affil_mark_box }
+    \dim_compare:nT { \l_@@_affil_mark_tmp_dim > \l_@@_affil_mark_dim }
+      { \dim_set_eq:NN \l_@@_affil_mark_dim \l_@@_affil_mark_tmp_dim }
+    \seq_map_indexed_inline:Nn \l_@@_affil_seq
+      {
+        \noindent
+        \hbox_to_wd:nn { \l_@@_affil_mark_dim }
+          { \textsuperscript { ##1\, } }
+        ##2 \par
+      }
+    \tl_if_empty:NF \g_@@_affil_corr_tl
+      {
+        \noindent
+        \hbox_to_wd:nn { \l_@@_affil_mark_dim }
+          { \textsuperscript { \textasteriskcentered\, } }
+        \g_@@_affil_corr_tl \par
+      }
+  }
+%    \end{macrocode}
+% \end{macro}
+% \begin{macro}{\@@_poster_author:, \@@_poster_setauthor:n}
+% Join the authors of the first field with commas and the word ``and'', and
+% hand the result to \cs{author}, with the first mark reset.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_poster_setauthor:n #1
+  { \author [ \l_@@_set_author_tl_b ] { \@@_affil_reset: #1 } }
+\cs_new_protected:Npn \@@_poster_author:
+  {
+    \clist_set:NV \l_tmpa_clist \l_@@_set_author_tl_a
+    \tl_clear:N \l_tmpa_tl
+    \int_set:Nn \l_tmpa_int { \clist_count:N \l_tmpa_clist }
+    \clist_map_inline:Nn \l_tmpa_clist
+      {
+        \tl_put_right:Nn \l_tmpa_tl {##1}
+        \int_decr:N \l_tmpa_int
+        \int_compare:nNnT { \l_tmpa_int } > { 0 }
+          {
+            \int_compare:nNnTF { \l_tmpa_int } = { 1 }
+              {
+                \int_compare:nNnTF
+                  { \clist_count:N \l_tmpa_clist } = { 2 }
+                  { \tl_put_right:Nn \l_tmpa_tl {  ~ and ~ } }
+                  { \tl_put_right:Nn \l_tmpa_tl { ,~ and ~ } }
+              }
+              { \tl_put_right:Nn \l_tmpa_tl { ,~ } }
+            \tl_put_right:Nn \l_tmpa_tl { \@@_affil_reset: }
+          }
+      }
+    \exp_args:NV \@@_poster_setauthor:n \l_tmpa_tl
+  }
+%    \end{macrocode}
+% \end{macro}
+% The poster is set in Libertine as well, and the class fixes the color and
+% the right logo of the theme, so that a Westlake poster needs no option.
+% The left logo is the mark of the congress or the society, and is left to
+% the author.
+%    \begin{macrocode}
+\RequirePackage [ mono = false ] { libertine }
+\RequirePackage { anyfontsize }
+\usetheme [ poster, themeRGB={0, 70, 134},
+            rightlogo=westlake-badge-en.pdf ] { westlake }
+\cs_if_exist:NF \ifwestlake@poster
+  { \@@_msg_error:nn { old ~ poster ~ theme } { } }
+%    \end{macrocode}
+% End the optionlist |poster| for \pkg{l3docstrip}.
+%    \begin{macrocode}
+%</poster>
 %    \end{macrocode}
 % \subsection{\texttt{wu-usrdoc.code.tex}}
 % Start the optionlist |usrdoc| for \pkg{l3docstrip}.

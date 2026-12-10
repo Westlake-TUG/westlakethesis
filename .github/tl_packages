@@ -79,6 +79,11 @@ chinese-jfm
 anyfontsize
 ### Required by `beamertheme-westlake`
 beamer
+### Required by the poster layout
+beamerposter
+beamertheme-tcolorbox
+caption
+###
 pgf
 ragged2e
 ###
