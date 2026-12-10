@@ -1,1 +1,2 @@
 *.pdf binary
+.github/tl_packages text eol=lf
