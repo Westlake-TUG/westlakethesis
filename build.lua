@@ -12,7 +12,7 @@ maintainer          = "Mingyu Xia"
 uploader            = "Mingyu Xia"
 maintainid          = "myhsia"
 email               = "myhsia@outlook.com"
-repository          = "https://github.com/" .. maintainid .. "/" .. module
+repository          = "https://github.com/Westlake-TUG/" .. module
 summary             = "LaTeX bundle for Westlake University dissertations."
 description         = "The `WestlakeThesis` is a LaTeX bundle for Westlake University dissertations, including Ph.D. thesis and Beamer theme."
 
