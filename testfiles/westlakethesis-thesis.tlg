@@ -2500,7 +2500,6 @@ Completed box being shipped out [1]
 .....\kern -0.00017
 .....\kern 0.00017
 .....\glue 3.01125 plus 1.50562 minus 1.00374
-.....\mathon
 .....\vbox(9.68417+3.1562)x48.18
 ......\hbox(9.68417+1.15631)x48.18
 .......\TU/LXGWWenKaiGBLite-Regular(0)/m/n/12.045 西
@@ -2512,9 +2511,8 @@ Completed box being shipped out [1]
 .......\TU/LXGWWenKaiGBLite-Regular(0)/m/n/12.045 学
 .......\kern -0.00017
 .......\kern 0.00017
-......\kern1.19994
+......\kern 1.19994
 ......\rule(0.39998+0.0)x*
-.....\mathoff
 .....\glue 3.01125 plus 1.50562 minus 1.00374
 .....\TU/LXGWNeoZhiSong(0)/m/n/12.045 有
 .....\glue 0.0 plus 0.60463
