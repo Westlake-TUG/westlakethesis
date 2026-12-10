@@ -536,7 +536,12 @@ The Current Maintainer of this work is **Mingyu Xia**.
 \@onlypreamble \westlakeset
 \NewDocumentCommand \westlakeset { m }
   {
-    \exp_args:No \keys_set:nn { \g_@@_clsoption_mode_str / set } {#1}
+%    \end{macrocode}
+% Expand the key path, hand the values over untouched: with \cs{exp_args:No}
+% every unprotected macro and brace group in a value was taken apart.
+%    \begin{macrocode}
+    \tl_set:Nx \l_@@_set_tmpa_tl { \g_@@_clsoption_mode_str / set }
+    \exp_args:NV \keys_set:nn \l_@@_set_tmpa_tl {#1}
     \cs_if_exist_use:N \@@_westlakeset_aux:
   }
 %    \end{macrocode}
@@ -711,7 +716,12 @@ The Current Maintainer of this work is **Mingyu Xia**.
         \tl_clear_new:c { #1_a }
         \tl_clear_new:c { #1_b }
         \seq_clear:N \l_@@_set_tmpa_seq
-        \seq_set_split:Nne \l_@@_set_tmpa_seq { / } { \use:c {#1} }
+%    \end{macrocode}
+% Copy the value, then split the copy: the |e| variant expanded every macro in
+% it and re-tokenised its spaces.
+%    \begin{macrocode}
+        \tl_set_eq:Nc \l_@@_set_tmpa_tl {#1}
+        \seq_set_split:NnV \l_@@_set_tmpa_seq { / } \l_@@_set_tmpa_tl
         \seq_get_left:Nc  \l_@@_set_tmpa_seq { #1_a }
         \seq_get_right:Nc \l_@@_set_tmpa_seq { #1_b }
       }
@@ -723,6 +733,7 @@ The Current Maintainer of this work is **Mingyu Xia**.
 % Temporary variable used in \cs{@@_parse_slash_ab:c}.
 %    \begin{macrocode}
 \seq_clear_new:N \l_@@_set_tmpa_seq
+\tl_clear_new:N  \l_@@_set_tmpa_tl
 %    \end{macrocode}
 % \end{variable}
 % \end{macro}
