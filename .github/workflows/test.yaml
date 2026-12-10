@@ -19,6 +19,20 @@ jobs:
         uses: zauguin/install-texlive@v4
         with:
           package_file: .github/tl_packages
+      - name: Fetch the changelog extractor
+        if: runner.os == 'Linux'
+        run: bash scripts/get-extract-changes.sh
+      - name: CHANGELOG.md must be up to date
+        if: runner.os == 'Linux'
+        run: |
+          l3build changelog
+          git add -N -- CHANGELOG.md
+          if git diff --exit-code -- CHANGELOG.md; then
+            echo "CHANGELOG.md agrees with the \\changes entries"
+          else
+            echo "::error::CHANGELOG.md is stale: run l3build changelog and commit the result."
+            exit 1
+          fi
       - name: Run l3build
         id: test-thesis
         run: l3build check --dev
