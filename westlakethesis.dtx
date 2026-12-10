@@ -110,7 +110,7 @@ The Current Maintainer of this work is **Mingyu Xia**.
 %</internal>
 %
 %<*class|depend|kernel|params|thesis|beamer|poster|usrdoc>
-%<+!driver>\GetIdInfo $Id: westlakethesis.dtx v0.1.0 2026-06-30 myhsia<myhsia@outlook.com>$
+%<+!driver>\GetIdInfo $Id: westlakethesis.dtx v0.2.0 2026-12-10 myhsia<myhsia@outlook.com>$
 % ^^A «Westlake University»  «西湖大学»  高起点 小而精 研究型
 % ^^A High Starting Point, Small and Elite, Research-oriented
 %<class>  {LaTeX Template Bundle for Westlake University (WESTLAKE)}
@@ -159,6 +159,54 @@ The Current Maintainer of this work is **Mingyu Xia**.
 \end{document}
 %</driver>
 % \fi
+%
+% \changes{v0.0.1}{2026/05/12}{Provide the \cls{westlakethesis} class with a
+%   Chinese and English cover and the thesis body; the body is parsed from
+%   the slash-separated fields.}
+% \changes{v0.0.1}{2026/05/13}{Split the runtime into
+%   \file{wu-depend.code.tex}, \file{wu-kernel.code.tex},
+%   \file{wu-params.code.tex}, \file{wu-thesis.code.tex},
+%   \file{wu-beamer.code.tex}, \file{wu-poster.code.tex} and
+%   \file{wu-usrdoc.code.tex}.}
+% \changes{v0.0.1}{2026/05/14}{Merge the runtime files into
+%   \file{westlakethesis.dtx} and build the bundle with \pkg{l3build}; add the
+%   demos and the test files for XeTeX and upTeX.}
+% \changes{v0.0.1}{2026/05/15}{Use the inner \pkg{ctex} interfaces and simplify
+%   the engine test; the same class serves XeTeX and upTeX.}
+% \changes{v0.0.1}{2026/05/17}{Implement the bare class, driver, kernel and
+%   parameter modules.}
+% \changes{v0.0.1}{2026/05/19}{Add the tag function and \tn{GetIdInfo}; write
+%   the documentation and initialise CI.}
+% \changes{v0.0.1}{2026/05/20}{Provide the class options and the
+%   \texttt{wu-l3xdoc} documentation mode.}
+% \changes{v0.0.1}{2026/05/21}{Provide the \cls{beamer} mode and use the
+%   development channel.}
+% \changes{v0.0.1}{2026/05/23}{Provide the category keys and the DocStrip key
+%   sets; add the tests.}
+% \changes{v0.0.1}{2026/05/23}{Patch the \pkg{xeCJK} space under unexpanded
+%   tokens.}
+% \changes{v0.0.1}{2026/05/25}{Finish the \cls{beamer} mode and reorder the
+%   variables.}
+% \changes{v0.0.1}{2026/05/28}{Provide the official Westlake colours.}
+% \changes{v0.0.1}{2026/05/30}{Provide the hologo and the Maple Mono monospace
+%   font; optimise the manual.}
+% \changes{v0.0.1}{2026/06/03}{Provide the \texttt{usrdoc} mode and the
+%   \pkg{zhlineskip} dependency.}
+% \changes{v0.0.1}{2026/06/04}{Provide the recommended-font mechanism and the
+%   \texttt{usrdoc} updates.}
+% \changes{v0.0.1}{2026/06/09}{Configure \pkg{hyperref} and document the
+%   package with \pkg{docext}.}
+% \changes{v0.0.1}{2026/06/14}{Finish the abstract and release v0.0.1.}
+% \changes{v0.0.2}{2026/06/18}{Configure \pkg{gbt7714} for the thesis,
+%   \cls{beamer} and poster bibliographies; under \cls{beamer}, disable the
+%   DOI, URL and entry type and use \texttt{bibpunct = half}.}
+% \changes{v0.1.0}{2026/06/23}{Load the class modules from the class options.}
+% \changes{v0.1.0}{2026/06/24}{Configure the bibliography for \cls{beamer} and
+%   the poster; add the poster template.}
+% \changes{v0.2.0}{2026/12/10}{Keep the key values verbatim in
+%   \tn{westlakeset}.}
+% \changes{v0.2.0}{2026/12/10}{Generate \file{CHANGELOG.md} from the
+%   \tn{changes} entries with \file{docext-extract-changes.lua}.}
 %
 % \begin{titlepage}
 % \pagestyle{empty}
