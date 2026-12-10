@@ -4,12 +4,12 @@
 
 \westlakeset{
   id        = 20250000000,
-  school    = sls,
+  school    = science,
   title     = 西湖大学学位论文模板 (基于 \hologo{LaTeX3} 开发)/
               Westlake University Thesis Template Constructed with
               \hologo{LaTeX3},
-  subject   = 生物学/Biology,
-  author    = 鼠小西/West Mouse,
+  subject   = 物理学/Physics,
+  author    = 夏明宇/Mingyu Xia,
   PI        = 果小蝇/Fruit Fly,
   % master  = false,
   bibsource = reference,
@@ -21,111 +21,66 @@
 
 \frontmatter
 \begin{abstract}[cn]
-  随着 XXXXX 的发展，XXX 问题日益突出。本文提出了一种新型算法模型，融合了三项关键技术，
-  通过实验设计，在数据集上验证了方法的有效性，取得了指标的性能提升。研究表明，
-  该方法能够明显优势，为该问题提供了新的解决方法。
-  XXX XXX XXX XXX XXX XXX XXX XXX XXX XXX XXX XXX XXX XXX XXX
-  XXX XXX XXX XXX XXX XXX XXX XXX XXX XXX XXX XXX XXX XXX XXX
-  XXX XXX XXX XXX XXX XXX XXX XXX XXX XXX XXX XXX XXX XXX XX.\par
-  \zhlipsum[1]
-  \keywords{关键词 1, 关键词 2, 关键词 3, 关键词 4, 关键词 5（不超过 5 个）}
+  本模板是西湖大学学位论文的 \LaTeX\ 实现，基于 \hologo{LaTeX3}
+  开发\cite{lamport1994document,knuth1984texbook}。
+  学位论文的信息由 \texttt{westlakeset} 填写，中英文之间以斜线分隔；
+  封面、中英文摘要、目录、正文与参考文献均由模板自动排版。
+  本示例展示了封面、两篇摘要、目录、一章正文、参考文献与承诺书。
+  \keywords{学位论文, 模板, \hologo{LaTeX3}, 排版}
 \end{abstract}
 
 \begin{abstract}[en]
-  With the rapid development of financial technology (FinTech), traditional
-  credit risk assessment models face challenges in processing large-scale,
-  heterogeneous data. This study proposes a novel ensemble learning framework
-  that combines deep neural networks with interpretable machine learning models
-  to improve prediction accuracy while maintaining transparency.
-  XXX XXX XXX XXX XXX XXX XXX XXX XXX XXX XXX XXX XXX XXX XXX
-  XXX XXX XXX XXX XXX XXX XXX XXX XXX XXX XXX XXX XXX XXX XXX
-  XXX XXX XXX XXX XXX XXX XXX XXX XXX XXX XXX XXX XXX XXX XX.\par
-  \lipsum[1]
-  \keywords{Keywords 1, Keywords 2, Keywords 3}
+  This template is a \LaTeX\ implementation of the Westlake University
+  dissertation format, built with \hologo{LaTeX3}%
+  \cite{lamport1994document,knuth1984texbook}.
+  The information of the dissertation is given by \texttt{westlakeset},
+  with the Chinese and English fields separated by a slash; the cover, the
+  two abstracts, the contents, the body and the bibliography are then
+  typeset by the template.  This demo shows the cover, the two abstracts,
+  the contents, one chapter, the bibliography and the commitment page.
+  \keywords{dissertation, template, \hologo{LaTeX3}, typesetting}
 \end{abstract}
 
 \tableofcontents
 \mainmatter
 
-\chapter{章标题}
+\chapter{模板简介}
 
-学位论文正文内容（小四号字，宋体，Times New Roman 体，两端对齐书写，
-段落首行左缩进 2 个汉字符）\cite{yang2009cernet}。
+本模板是西湖大学学位论文的 \LaTeX\ 实现，基于 \hologo{LaTeX3}
+开发。学位论文的信息由 \texttt{westlakeset} 填写，中英文之间以斜线
+分隔，模板据此排版中英文封面；正文由 \textsf{docstrip} 生成的各模块
+排版\cite{mittelbach1994docstrip}。
 
-\section{一级节标题}
+\section{载入方式}
 
-学位论文正文内容（小四号字，宋体，Times New Roman 体，两端对齐书写，
-段落首行左缩进 2 个汉字符）。
+写下
+\begin{quote}
+  \texttt{\textbackslash documentclass[mode = thesis]\{westlakethesis\}}
+\end{quote}
+即可载入本模板。模板基于 \CTeX\ 套装与 \textsf{xeCJK}
+宏包排版中文\cite{ctex,xeCJK}，因此请以 \hologo{XeTeX} 或
+\hologo{upTeX} 编译。
 
-XXX XXX XXX XXX XXX XXX XXX XXX XXX XXX XXX XXX XXX XXX XXX
-XXX XXX XXX XXX XX\cite{bonjour2009minerals}.
+\subsection{类选项}
 
-\subsection{二级节标题}
+\texttt{mode} 选项选择模板的模式：\texttt{thesis} 为学位论文，
+\texttt{beamer} 为演示文稿，\texttt{poster} 为海报；
+\texttt{fontset} 选项选择中文字体集。
 
-学位论文正文内容。
+\subsubsection{推荐字体}
 
-XXX XXX XXX XXX XXX XXX XXX XXX XXX XXX XXX XXX XXX XXX XXX
-XXX XXX XXX XXX XX.
-
-\subsubsection{三级标题}
-
-学位论文正文内容。
-
-XXX XXX XXX XXX XXX XXX XXX XXX XXX XXX XXX XXX XXX XXX XXX
-XXX XXX XXX XXX XX.
-
-\section{本文研究主要内容}
-
-\section{本文研究意义}
+建议使用模板推荐的字体集，以便获得与学校要求一致的排版。
 
 \section{本章小结}
 
-\chapter{章标题}
-
-\section{论文正文}
-
-学位论文正文内容。
-
-XXX XXX XXX XXX XXX XXX XXX XXX XXX XXX XXX XXX XXX XXX XXX
-XXX XXX XXX XXX XX.
-
-\LaTeX\ is a document preparation system conducted by
-Lamport\cite{lamport1994document}. This package
-referred~\parencite{knuth1984texbook, usrguide, clsguide, fntguide} and
-constructed under the \CTeX\ kit\cite{ctex}
-and~the \textsf{xeCJK} package\cite{xeCJK}.
-The \textsf{docstrip} program\cite{mittelbach1994docstrip} is used for
-literature programming.
-
-\section{字数要求}
-
-\subsection{硕士论文要求}
-
-\subsection{博士论文要求}
-
-\section{其他要求}
-
-\subsection{页面设置}
-
-\section{本章小结}
-
-\chapter{章标题}
-
-\section{图表格式}
-
-\section{公式格式}
-
-\section{本章小结}
-
-\chapter{章标题}
-
-\section{主要结论}
-
-\section{研究展望}
+本章介绍了模板的载入方式与类选项，完整的接口见模板文档
+\cite{usrguide,clsguide,fntguide}。
 
 \printbibliography
 
 \chapter*{致谢}
+
+感谢使用本模板，欢迎前往项目主页提交反馈。
 
 \commitment[
   example-image-a.pdf, 2026 年 5 月 20 日,
