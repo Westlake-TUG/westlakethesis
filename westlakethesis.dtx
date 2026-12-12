@@ -110,7 +110,7 @@ The Current Maintainer of this work is **Mingyu Xia**.
 %</internal>
 %
 %<*class|depend|kernel|params|thesis|beamer|poster|usrdoc>
-%<+!driver>\GetIdInfo $Id: westlakethesis.dtx v0.2.0 2026-12-10 myhsia<myhsia@outlook.com>$
+%<+!driver>\GetIdInfo $Id: westlakethesis.dtx v0.2.1 2026-12-12 myhsia<myhsia@outlook.com>$
 % ^^A «Westlake University»  «西湖大学»  高起点 小而精 研究型
 % ^^A High Starting Point, Small and Elite, Research-oriented
 %<class>  {LaTeX Template Bundle for Westlake University (WESTLAKE)}
@@ -207,6 +207,10 @@ The Current Maintainer of this work is **Mingyu Xia**.
 %   \tn{westlakeset}.}
 % \changes{v0.2.0}{2026/12/10}{Generate \file{CHANGELOG.md} from the
 %   \tn{changes} entries with \file{docext-extract-changes.lua}.}
+% \changes{v0.2.1}{2026/12/12}{Hand the theme color to
+%   \pkg{beamertheme-westlake} through its \texttt{themeHTML} interface, so
+%   that the structure color is the Exploration Blue \texttt{00498F} of the
+%   university rather than the former \texttt{004686}.}
 %
 % \begin{titlepage}
 % \pagestyle{empty}
@@ -707,7 +711,7 @@ The Current Maintainer of this work is **Mingyu Xia**.
 %<thesis>    master    .bool_set:N = \l_@@_set_master_bool,
 %<thesis>      master  .initial:n  = false,
 %<thesis>      master  .default:n  = true,
-%<poster>    leftlogo  .code:n     = \@@_poster_setlogo:nn { left } {#1},
+%<poster>    leftlogo  .code:n     = \@@_poster_setlogo:nn { left  } {#1},
 %<poster>    rightlogo .code:n     = \@@_poster_setlogo:nn { right } {#1},
   }
 %    \end{macrocode}
@@ -1461,7 +1465,7 @@ The Current Maintainer of this work is **Mingyu Xia**.
 %    \begin{macrocode}
 \RequirePackage [ mono = false ] { libertine }
 \RequirePackage { anyfontsize }
-\usetheme [ themeRGB={0, 70, 134},
+\usetheme [ themeHTML = 00498F,
             logobg = westlake-logo.pdf,    lbadge = westlake-badge-cn.pdf,
             mainbg = westlake-paint-a.png, basebg = westlake-paint-b.png  ]
           { westlake }
@@ -1639,7 +1643,7 @@ The Current Maintainer of this work is **Mingyu Xia**.
 %    \begin{macrocode}
 \RequirePackage [ mono = false ] { libertine }
 \RequirePackage { anyfontsize }
-\usetheme [ poster, themeRGB={0, 70, 134},
+\usetheme [ poster, themeHTML = 00498F,
             rightlogo=westlake-badge-en.pdf ] { westlake }
 \cs_if_exist:NF \ifwestlake@poster
   { \@@_msg_error:nn { old ~ poster ~ theme } { } }

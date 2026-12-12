@@ -1,3 +1,7 @@
+## [westlakethesis-v0.2.1](https://github.com/westlaketug/westlakethesis/releases/tag/2026-12-12)
+
+- Hand the theme color to `beamertheme-westlake` through its `themeHTML` interface, so that the structure color is the Exploration Blue `00498F` of the university rather than the former `004686`.
+
 ## [westlakethesis-v0.2.0](https://github.com/westlaketug/westlakethesis/releases/tag/2026-12-10)
 
 - Keep the key values verbatim in `\westlakeset`.

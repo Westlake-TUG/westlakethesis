@@ -3,7 +3,13 @@
 # Unnecessary Paths
 /source
 /build
-/resources
+# The artwork sources are tracked — the three SVGs and the pipeline that turns
+# them into media/ — while the 17 MB paint master stays a local asset.
+/resources/*
+!/resources/make.sh
+!/resources/westlake-badge-cn.svg
+!/resources/westlake-badge-en.svg
+!/resources/westlake-logo.svg
 *.pdf
 *.zip
 # LaTeX Auxiliary Files
